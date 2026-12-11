@@ -1,0 +1,23 @@
+url,channel,spend
+https://shop.example.com/?utm_source=facebook&utm_medium=paid_social&utm_campaign=spring_sale,Meta,10
+https://shop.example.com/?utm_source=Facebook&utm_medium=paid_social&utm_campaign=spring_sale,Meta,20
+https://shop.example.com/?utm_source=fb&utm_medium=paid_social&utm_campaign=spring_sale,Meta,30
+https://shop.example.com/?utm_source=facebook&utm_medium=paid_social&utm_campaign=Spring_Sale,Meta,40
+https://shop.example.com/collections/all,Meta,50
+https://shop.example.com/?utm_source=newsletter,Email,60
+https://shop.example.com/#utm_source=email&utm_medium=email,Email,70
+https://shop.example.com/?utm_source=meta&utm_medium=social_ad&utm_campaign=spring_sale,Meta,80
+https://shop.example.com/?utm_source=partner_network&utm_medium=partner,Affiliate,90
+https://shop.example.com/?utm_source=xxx&utm_medium=cpc,Bing,100
+javascript:alert(1),Meta,999
+https://shop.example.com/?utm_source={source}&utm_medium=email,Email,110
+https://shop.example.com/?utm_medium=email&utm_campaign=welcome,Email,120
+https://shop.example.com/products/chili,Google Ads,130
+https://bit.ly/abc123,Google Ads,140
+http://shop.example.com/products/chili,Google Ads,150
+https://landing.othersite.com/promo,Google Ads,160
+https://shop.example.com/products/oil,,170
+https://shop.example.com/?UTM_SOURCE=TikTok&utm_medium=paid_social&utm_campaign=spring_sale,TikTok,180
+https://shop.example.com/?utm_source=tiktok&utm_source=TikTok&utm_medium=paid_social&utm_campaign=spring_sale,TikTok,190
+https://shop.example.com/?utm_source=Meta&utm_medium=social_ad&utm_campaign=spring_sale,Meta,200
+not a url,,5

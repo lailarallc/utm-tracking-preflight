@@ -1,0 +1,32 @@
+{
+  "_source": "docs/RULES.md section 6, hand-written 2026-12-11 before any engine code. Lines count the header as line 1.",
+  "answers": { "ownDomains": ["shop.example.com"], "autoTagging": "on", "gateways": ["paypal.com"], "exclusions": ["stripe.com"] },
+  "rejectedLines": [12, 23],
+  "rows": [
+    { "line": 2,  "tags": [],                 "bucket": "clean" },
+    { "line": 3,  "tags": ["C2A"],            "bucket": "fragmented" },
+    { "line": 4,  "tags": ["C2A"],            "bucket": "fragmented" },
+    { "line": 5,  "tags": ["C2A"],            "bucket": "fragmented" },
+    { "line": 6,  "tags": ["C1"],             "bucket": "untraceable" },
+    { "line": 7,  "tags": ["C1"],             "bucket": "untraceable" },
+    { "line": 8,  "tags": ["C1"],             "bucket": "untraceable" },
+    { "line": 9,  "tags": ["C2B"],            "bucket": "untraceable" },
+    { "line": 10, "tags": ["C2B"],            "bucket": "untraceable" },
+    { "line": 11, "tags": ["C3"],             "bucket": "untraceable" },
+    { "line": 13, "tags": ["C3"],             "bucket": "untraceable" },
+    { "line": 14, "tags": ["C3"],             "bucket": "untraceable" },
+    { "line": 15, "tags": [],                 "bucket": "clean" },
+    { "line": 16, "tags": ["C7"],             "bucket": "check" },
+    { "line": 17, "tags": ["C7"],             "bucket": "check" },
+    { "line": 18, "tags": ["C7"],             "bucket": "check" },
+    { "line": 19, "tags": ["CU"],             "bucket": "check" },
+    { "line": 20, "tags": ["C2A", "CK"],      "bucket": "check" },
+    { "line": 21, "tags": ["CD"],             "bucket": "check" },
+    { "line": 22, "tags": ["C2A", "C2B"],     "bucket": "untraceable" }
+  ],
+  "bucketRows":  { "untraceable": 9,   "check": 6,   "fragmented": 3,  "clean": 2 },
+  "bucketSpend": { "untraceable": 880, "check": 990, "fragmented": 90, "clean": 140 },
+  "totalSpend": 2100,
+  "canonical": { "source:facebook": "facebook", "source:meta": "meta", "source:tiktok": "tiktok", "campaign:spring_sale": "spring_sale" },
+  "settingsGaps": ["paypal.com"]
+}

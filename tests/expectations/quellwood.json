@@ -1,0 +1,21 @@
+{
+  "_source": "docs/RULES.md section 5, hand-written 2026-12-11 from truth labels before any engine code",
+  "answers": { "ownDomains": ["quellwoodprovisions.com"], "autoTagging": "on", "gateways": [], "exclusions": [] },
+  "channelFromSub": {
+    "brand_search": "Google Ads", "nonbrand_search": "Google Ads", "shopping": "Google Ads",
+    "meta_prospecting": "Meta", "meta_retargeting": "Meta",
+    "tiktok": "TikTok", "email": "Email", "affiliate": "Affiliate"
+  },
+  "bySeeded": {
+    "A1":   { "rows": 37,  "sessions": 4198,   "bucket": "untraceable", "tag": "C1" },
+    "A2b":  { "rows": 23,  "sessions": 1469,   "bucket": "untraceable", "tag": "C2B" },
+    "A2a":  { "rows": 202, "sessions": 8567,   "bucket": "fragmented",  "tag": "C2A" },
+    "A7":   { "rows": 14,  "sessions": 1065,   "bucket": "clean",       "tag": null, "_note": "pre-registered blind spot" },
+    "none": { "rows": 129, "sessions": 102385, "bucket": "clean",       "tag": null }
+  },
+  "bucketSessions": { "untraceable": 5667, "check": 0, "fragmented": 8567, "clean": 103450 },
+  "bucketRows":     { "untraceable": 60,   "check": 0, "fragmented": 202,  "clean": 143 },
+  "totalRows": 405,
+  "totalSessions": 117684,
+  "toleranceSessions": 0
+}
