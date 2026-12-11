@@ -28,6 +28,12 @@ Each entry:
 
 ---
 
+### 2026-12-11 — Owner answers to the plan questions (owner)
+- **Name:** Tracking Preflight, at trackingpreflight.lailarallc.com. The name is screened against real businesses in docs/name-screen.md before it appears on any page. If the screen is bad, stop and report; the fallback is UTM Preflight.
+- **Class 7:** kept as "check the redirect" only.
+- **Wrong-channel mediums:** deferred to v2 and logged in PLAN.md.
+- **Approval:** all forks logged on 2026-12-11 are approved.
+
 ### 2026-12-11 — Verdict uses four buckets that sum to M (doctrine-derived; for Max's review)
 - **Why:** this applies the honesty convention that breakdowns sum to verdicts. Class 2a only fragments rows, because GA4 channel rules are case-insensitive. Class 5 is a property setting, not a link defect. Counting either among "untraceable" would inflate the headline.
 - **Buckets:** untraceable > check before launch > fragmented only > clean. Settings gaps get their own line.

@@ -36,7 +36,8 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - Following redirects, fetching URLs, any API, backend, uploads or accounts.
 - Screening classes 4a, 4b, 6, 8 or 9. They are named on the page.
 - Any price, kit or sale. Third-party analytics on the page.
-- A predicted-channel column. Mis-channelled mediums, which go to the owner as a possible later class.
+- A predicted-channel column.
+- **Deferred to v2 (owner, 2026-12-11):** wrong-channel mediums. These are mediums that reach a channel, but the wrong one, such as paid traffic landing in Organic Social. Until then, view 5 names this blind spot.
 - Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy with a domain waits on the name.
 
 ## Definition of done for this arc
