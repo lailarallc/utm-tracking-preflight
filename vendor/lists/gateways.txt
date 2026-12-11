@@ -1,0 +1,17 @@
+shop.app
+paypal.com
+klarna
+clearpay
+stripe.com
+shopify.com
+pay.google.com
+afterpay
+apay-us.amazon.com
+payments-eu.amazon.com
+checkout.sezzle.com
+checkout.shopifycs.com
+quickpay.net
+payments.amazon.de
+mobilepay.dk
+payments.amazon.co.uk
+sfy-payments.molops.net

@@ -1,0 +1,16 @@
+{
+  "read_date": "2026-12-11",
+  "sources": {
+    "gateways.txt": "https://docs.analyzify.com/referral-exclusions-on-ga4 (17 entries, in published order)",
+    "shorteners.txt": "https://github.com/sambokai/ShortURL-Services-List @ 9c281f64b058dd991b1b4c1bd40aef43cd90b6c9, MIT (shorteners.LICENSE); domain column, lowercased, sorted, de-duplicated",
+    "placeholders.txt": "brief section 3 class 3 examples (xxx, TBD, {source}) plus agent-chosen generic additions; pre-registered 2026-12-11 before any engine code",
+    "aliases.txt": "brief section 3 class 2a example (fb) plus ig, the analogous short form present in Google source-categories.csv; deliberately excludes any alias chosen after reading Quellwood generator code (e.g. tt)"
+  },
+  "sha256": {
+    "aliases.txt": "328065bff88866be3b74453582d8884f4a08294442d6bbc6ad150941c159bb7b",
+    "gateways.txt": "e0a4088565807031a8cc4b12e3814b6971dc54687e21b10261530c8155d557ae",
+    "placeholders.txt": "16bed7b247c998c77d400a6b82698f7ff7b7d126152d0e36d664729a377c8aac",
+    "shorteners.LICENSE": "7c8707123c8fd4ae27df9c366b8775711b52d00f7159dad1d584b5da90706930",
+    "shorteners.txt": "4fce1421e88a534dd3e273e9e0fcb0b77700833e4d3f1be4613f5913f508ca4f"
+  }
+}

@@ -1,0 +1,16 @@
+xxx
+xx
+x
+tbd
+tba
+todo
+placeholder
+source
+test
+null
+undefined
+none
+(not set)
+not set
+n/a
+na

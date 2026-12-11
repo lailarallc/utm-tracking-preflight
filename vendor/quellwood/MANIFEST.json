@@ -1,0 +1,34 @@
+{
+  "source_repo": "lailarallc/campaign-attribution-audit",
+  "source_commit": "4841f8055bbe94329e9025dc238e5a67e6390df8",
+  "source_base_url": "https://campaignmath.lailarallc.com/data/",
+  "source_files": [
+    "events_2026-07.csv.gz",
+    "events_2026-08.csv.gz",
+    "events_2026-09.csv.gz",
+    "truth_sessions.csv.gz",
+    "truth_seed_log.csv.gz"
+  ],
+  "source_content_sha256": {
+    "export/events.csv.gz": "bef7049239e1448f78e7dbc6b806a02cd51b8460e022ef4649ae5b5430466578",
+    "truth/sessions.csv.gz": "12ec79718c09e69ab26ca4090ead5308d5d9ce4fe589a52990dc4287f8d980b6",
+    "truth/seed_log.csv.gz": "08e53feb7691ea3cddd02e0f9f260b8d03bed5cd4316f5604bfa8331c33e035a"
+  },
+  "derivation_script": "scripts/vendor-quellwood.mjs",
+  "derivation_script_sha256": "b4dba71e58e2f261464c64f87a05cf1541d5146f303f75beb285d433cf488e6e",
+  "derivation_stats": {
+    "session_start": 247606,
+    "joined": 247368,
+    "unjoined": 238,
+    "no_link": 126512,
+    "bot": 3172,
+    "kept": 117684,
+    "a3_in_table": 0,
+    "multi_class": 0,
+    "a3_sids_in_truth": 2480,
+    "distinct_rows": 405
+  },
+  "sha256": {
+    "landing_urls.csv": "2d49cdecdd8012a3743dc5b7f3d0f9edd41f06d37aab863ea3692ed40fcfea26"
+  }
+}
