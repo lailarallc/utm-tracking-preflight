@@ -68,6 +68,10 @@ Each entry:
 - **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
 - **Scope:** page copy and case study.
 
+### 2026-12-11 — Name: keep "Tracking Preflight" (owner)
+- **Why:** The owner accepted the risk from the live PRE-FLIGHT Class 42 mark after reading docs/name-screen.md. The fallback, UTM Preflight, carries the same exposure.
+- **Scope:** global. Page title, domain trackingpreflight.lailarallc.com, deploy project_name.
+
 ### 2026-12-11 — Build forks during U1–U4 (doctrine-derived; for Max's review)
 - **Name kept off every page.** PRE-FLIGHT is a live USPTO Class 42 mark (Reg. 6825208, Picasso Labs) covering digital-analytics SaaS. The fallback, UTM Preflight, shares the same word. Both are owner calls; see docs/name-screen.md.
 - **Google's source-category "spreadsheet" is a PDF.** It is vendored as both the original PDF and a converted CSV (819 rows), each hashed. Nothing was reconstructed.

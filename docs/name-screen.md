@@ -2,6 +2,10 @@
 
 Screened 2026-12-11, before the name appears on any page. This is a record of what was found, not legal advice.
 
+## Owner ruling (2026-12-11)
+
+**Keep "Tracking Preflight"** (domain trackingpreflight.lailarallc.com). The owner read this screen and accepted the PRE-FLIGHT Class 42 risk. The name may now appear on pages.
+
 ## Result: does not screen clean (medium risk)
 
 The name is **not on any page**, and stays off every page until the owner rules on it. Nothing in the readiness-gate build uses it.
