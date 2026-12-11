@@ -9,6 +9,16 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-11 — U1–U4 built; readiness gate passes
+
+- **Branch:** build/readiness-gate (worktree utm-tracking-preflight-plan), off main b24cdc4. Not merged yet.
+- **U1:** ANCHORS pinned. Quellwood downloads matched the 4841f80 manifest on all four files, so U8 was not needed. The landing table has 405 rows covering 117,684 sessions.
+- **U2:** RULES.md, the expectations and the fixture were committed (13292c3) before any engine file existed.
+- **U3:** the engine is in src/lib/engine. The intent tests were written before it, in U4.
+- **Gate:** `npm test` runs 73 tests: 73 pass, 0 fail. The re-derivation test runs only when QUELLWOOD_RAW points at the raw downloads.
+- **Open owner item:** the name. PRE-FLIGHT is a live Class 42 mark; see docs/name-screen.md.
+- **Next:** U5 (page shell and view 1), after the merge and the name ruling. Read the design system first.
+
 ## 2026-12-11 — Project initialized
 
 **Started from:** New project setup.

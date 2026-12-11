@@ -68,6 +68,16 @@ Each entry:
 - **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
 - **Scope:** page copy and case study.
 
+### 2026-12-11 — Build forks during U1–U4 (doctrine-derived; for Max's review)
+- **Name kept off every page.** PRE-FLIGHT is a live USPTO Class 42 mark (Reg. 6825208, Picasso Labs) covering digital-analytics SaaS. The fallback, UTM Preflight, shares the same word. Both are owner calls; see docs/name-screen.md.
+- **Google's source-category "spreadsheet" is a PDF.** It is vendored as both the original PDF and a converted CSV (819 rows), each hashed. Nothing was reconstructed.
+- **Shortener list:** sambokai/ShortURL-Services-List (MIT) at 9c281f6. PeterDaveHello's list was rejected because of its CC-BY-SA terms. `rebrand.ly` is missing from the list and was left missing.
+- **Alias list:** only `fb` and `ig`. `tt` was dropped because I had already seen it in Quellwood's generator, and choosing it would have fitted the rule to the test data.
+- **2a canonical, rule 3:** "lexically smallest" breaks a tie among the most-common values. It does not apply to all values.
+- **.gitattributes** keeps `vendor/**` byte-exact (`-text`), so hashes survive a Windows checkout. A fresh clone was verified.
+- **Scope:** RULES.md, vendor/, the engine.
+- **Do not:** add an alias, placeholder or shortener after seeing engine output on Quellwood without a RULES.md Amendment.
+
 ### 2026-12-11 — Brief defaults kept
 - **Spend column:** optional.
 - **Gateway list:** Analyzify's 17 entries, pinned. Square and Authorize.net are left off as unsourced.
