@@ -1,69 +1,58 @@
 # utm-tracking-preflight — Current Work Plan
 
-The current arc of work. Updated when the arc changes, not every
-session. For session-by-session state, see HANDOFF.md.
+The current arc of work. Produced by /ce:brainstorm → /ce:plan → ce-doc-review on 2026-12-11.
+Full plan: `docs/plans/2026-12-11-001-feat-tracking-preflight-plan.md`.
+Requirements: `docs/brainstorms/2026-12-11-tracking-preflight-requirements.md`. Brief: `docs/BRIEF.md`.
 
 ---
 
 ## Goal
 
-[One sentence — what "done" looks like for this arc.]
+A static, browser-only page that screens a pasted campaign link list and four GA4 answers. It says how many links will land in Unassigned, Direct or (not set), and it gives the one fix for each. The readiness gate passes on vendored Quellwood data before any UI exists.
 
 ## Why this arc, why now
 
-[One or two sentences. The reason matters when you come back in three
-weeks and wonder why this was the priority.]
+The Campaign & web analytics lane has its worked example (Campaign Math), but no free tool. The CPG lane has two: GTIN Validator and EDI Preflight.
 
 ## Business question this arc answers
 
-[One sentence. Direct connection to the project-level business question
-in CLAUDE.md.]
+Of the links you are about to ship, how many will land in Unassigned, Direct or (not set), and which one fix clears each?
 
 ## Tasks
 
-Work in vertical slices — one section/feature end-to-end before moving
-to the next. Visualizations get reviewed in their own slice, not
-deferred to a polish phase.
+Gated order: no rule before U1, no engine before U2's commit, no UI before U4 passes.
 
-- [ ] Specific, scoped, actionable
-- [ ] Each one is a thing Claude Code could plausibly finish in one
-      session
-- [ ] If a task feels too big, break it down before adding it
-- [x] Completed items stay struck or checked, so the trail is visible
+- [ ] U1. Pin `docs/ANCHORS.md`: Google channel rules, UTM, unwanted-referral and auto-tagging pages, the source-category sheet, gateway and shortener lists. Each has a URL, read date and sha256. Vendor Campaign Math's published Quellwood set at `4841f80`, hash-checked against its manifest, and derive the landing-URL table.
+- [ ] U2. Freeze `docs/RULES.md`, plus the pre-registered expectations: A2a split by variant kind, and A2b both seeded and hand-adjudicated. Also the 20-URL fixture. Commit this before any engine file exists.
+- [ ] U3. Pure JS parser and rule engine. Lists are passed in as arguments. Test-first on the fixture. Output is deterministic.
+- [ ] U4. Intent tests on Quellwood, which is the readiness gate. A mismatch goes to FAILURES.md and work stops; nothing is tuned.
+- [ ] U5. SvelteKit page shell, inputs and form, a Load example button, and view 1 (the verdict).
+- [ ] U6. Views 2–5, copy buttons, CSV export, the intake link under the hook sentence, and the empty and accessibility states.
+- [ ] U7. CSP headers, the sentinel privacy test, CI (verify and build only until the tool is named), README, and design-gate checks at 1440 and 375.
+- [ ] U8. Only if U1's hash check fails: regenerate Quellwood at the pinned commit in a throwaway worktree.
 
 ## Out of scope for this arc
 
-- Things explicitly NOT being done in this round
-- Captures the decisions about what to defer
-- Prevents scope creep mid-session
+- Following redirects, fetching URLs, any API, backend, uploads or accounts.
+- Screening classes 4a, 4b, 6, 8 or 9. They are named on the page.
+- Any price, kit or sale. Third-party analytics on the page.
+- A predicted-channel column. Mis-channelled mediums, which go to the owner as a possible later class.
+- Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy with a domain waits on the name.
 
 ## Definition of done for this arc
 
-- [ ] Specific, verifiable conditions
-- [ ] Not "the prose is better" — "every section's executive summary
-      has been reviewed and either approved or marked for domain
-      insertion"
-- [ ] When all of these are checked, the arc is done and a new PLAN.md
-      arc gets defined
+- [ ] ANCHORS.md pinned; every vendored file matches its MANIFEST.
+- [ ] RULES.md and expectations are committed before the engine, as the git history shows.
+- [ ] Readiness gate passes: classes 1, 2a and 2b match pre-registration; zero false positives on truth-clean sessions; the fixture passes; byte-identical reruns.
+- [ ] All five views render at 1440 and 375. The privacy sentinel test passes under the CSP.
+- [ ] verify and build CI green.
 
 ---
 
 ## Arc history
 
-When an arc completes, archive its goal, completion date, and outcome
-here. Then start a new arc above. Provides continuity without bloating
-the active plan.
-
-### [Date completed] — [Goal]
-- Outcome: [what shipped or what was decided]
-- Tag: [git tag if one was created]
-
 ---
 
 ## Improvement history
-
-Track when this project was reviewed and improved via /improve.
-Each entry records what was found, what was fixed, and when to
-check again.
 
 <!-- Entries are added by /improve — don't delete this section -->

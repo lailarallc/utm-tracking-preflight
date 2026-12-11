@@ -76,7 +76,13 @@ The lane already has a paid-side worked example (Campaign Math). It lacks the fr
 - R9. Class 7, check the redirect: a Google Ads row whose URL is `http://`, sits on a pinned shortener domain, or is on a host other than the user's own domains. It is labelled "check the redirect", never as a defect found. Separately, if auto-tagging is off and Google Ads rows carry no UTMs, those rows fall under class 1.
 
 **Output**
-- R10. The verdict counts four buckets, which always sum to M: untraceable (classes 1, 2b, 3), fragmented only (2a), check the redirect (7), and clean. A row with several flags goes in the worst bucket, in that order. Settings gaps (class 5, auto-tagging) appear in their own line. Spend-weighted figures appear when spend exists. One sentence under the verdict.
+- R10. The verdict counts four buckets, which always sum to M. In precedence order (a row with several flags goes in the first that applies):
+  1. Untraceable: classes 1, 2b, 3.
+  2. Check before launch: class 7, plus unlabelled bare links whose Google Ads status the tool cannot tell.
+  3. Fragmented only: a non-canonical 2a spelling.
+  4. Clean.
+
+  Canonical members of a variant cluster are clean. (Amended 2026-12-11 after plan review; see DECISIONS.) Settings gaps (class 5, auto-tagging) appear in their own line. Spend-weighted figures appear when spend exists. One sentence under the verdict.
 - R11. Link table: every row including clean rows, with parsed source, medium and campaign, every class tag, and a one-line fix. Sortable by class.
 - R12. Variants view: each cluster with its member spellings, row counts and the canonical pick.
 - R13. Settings view: the four answers, what each implies, and the gaps.
@@ -92,7 +98,7 @@ The lane already has a paid-side worked example (Campaign Math). It lacks the fr
 
 ## Acceptance Examples
 
-- AE1. **Covers R5, R10.** Given 10 links with sources `Facebook`, `facebook` and `fb` and valid mediums, the verdict counts 0 untraceable and 10 fragmented. The variants view shows one cluster with canonical `facebook`.
+- AE1. **Covers R5, R10.** Given 10 links with valid mediums and sources `facebook` ×5, `Facebook` ×3 and `fb` ×2, the verdict counts 0 untraceable, 5 fragmented and 5 clean. The variants view shows one cluster with canonical `facebook`.
 - AE2. **Covers R4, R9.** Given auto-tagging on and a Google Ads row `https://site.com/p` with no UTMs, it is clean. With auto-tagging off, the same row is class 1.
 - AE3. **Covers R8, R10.** Given every link clean, PayPal selected and no PayPal exclusion, the verdict reads 0 of M links untraceable, with one settings gap: paypal.com not excluded.
 - AE4. **Covers R1.** Given a CSV paste with no URL-like column, the page names the problem and screens nothing.

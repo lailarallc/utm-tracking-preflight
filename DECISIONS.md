@@ -28,6 +28,49 @@ Each entry:
 
 ---
 
+### 2026-12-11 — Verdict uses four buckets that sum to M (doctrine-derived; for Max's review)
+- **Why:** this applies the honesty convention that breakdowns sum to verdicts. Class 2a only fragments rows, because GA4 channel rules are case-insensitive. Class 5 is a property setting, not a link defect. Counting either among "untraceable" would inflate the headline.
+- **Buckets:** untraceable > check before launch > fragmented only > clean. Settings gaps get their own line.
+- **Scope:** global.
+- **Do not:** add 2a rows or settings gaps to the untraceable count.
+
+### 2026-12-11 — Intent test redefined on Quellwood session landing URLs (doctrine-derived)
+- **Why:** Campaign Math publishes a session-level event export, not a link list. Its rates are shares of sessions. Its A3 (missing session_start), A5 (gateway return) and A7 (stripped gclid) leave no defect in a landing URL.
+- **Which data tests which class:**
+  - Classes 1, 2a and 2b are tested on the vendored landing table. The harness feeds the truth channel label.
+  - Classes 3, 5 and 7 are tested on the fixture.
+  - Unrecoverable A2a spellings and A7 are disclosed blind spots, pre-registered at 0 flags.
+- **2b numbers:** 2b carries the seeded count and a hand-adjudicated count. The gate uses the adjudicated count, and the gap is reported to Campaign Math.
+- **Scope:** U1, U2 and U4.
+- **Do not:** add aliases or edit expectations after seeing engine output without a new dated RULES.md entry.
+
+### 2026-12-11 — Vendor Campaign Math at origin/main 4841f80, by decompressed-content hash
+- **Why:** pre-registration. The local checkout was 3 commits behind origin. On a hash mismatch, stop and run U8.
+- **Scope:** vendor/quellwood.
+- **Do not:** edit the Campaign Math repo or its checkout.
+
+### 2026-12-11 — Stack: SvelteKit static page and a pure JS engine; Node-only tests and vendoring
+- **Why:** this is the same deploy and frame pattern as Payout Math and Campaign Math. Rejected: a no-build vanilla page, Vitest (an extra dependency), and a Python vendoring script (a second runtime).
+- **Scope:** global.
+
+### 2026-12-11 — Privacy is enforced by CSP, and the page loads no analytics
+- **Why:** the paste may be a client's campaign plan. An in-origin analytics script can read it. The brief allows analytics "no beyond the other free tools", and none is within that.
+- **Scope:** U7.
+- **Do not:** add an analytics or error-reporting script without revisiting this decision.
+
+### 2026-12-11 — Do not quote "every one of those defects was decided before the first click"
+- **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
+- **Scope:** page copy and case study.
+
+### 2026-12-11 — Brief defaults kept
+- **Spend column:** optional.
+- **Gateway list:** Analyzify's 17 entries, pinned. Square and Authorize.net are left off as unsourced.
+- **Class 7:** kept as "check the redirect".
+- **Intake link:** shown with no price.
+- **Deploy:** none until the tool is named, so nothing is published under a placeholder.
+
+---
+
 ## Data & Schema
 
 [Decisions about data sources, schemas, transformations]
