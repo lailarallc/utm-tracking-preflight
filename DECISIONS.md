@@ -54,7 +54,7 @@ Each entry:
 - **Scope:** global.
 
 ### 2026-12-11 — Privacy is enforced by CSP, and the page loads no analytics
-- **Why:** the paste may be a client's campaign plan. An in-origin analytics script can read it. The brief allows analytics "no beyond the other free tools", and none is within that.
+- **Why:** the paste may be a client's campaign plan. An in-origin analytics script can read it. The brief allows analytics "no more than the other free tools carry", and none is within that.
 - **Scope:** U7.
 - **Do not:** add an analytics or error-reporting script without revisiting this decision.
 
