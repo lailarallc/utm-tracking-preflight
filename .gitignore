@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+.env
+.env*.local
+*.key
+credentials.*
+node_modules/
+.svelte-kit/
+build/
+__pycache__/
+*.pyc
+.venv/
+.claude-project-url
