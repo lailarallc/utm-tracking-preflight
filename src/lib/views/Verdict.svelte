@@ -10,8 +10,11 @@
 
 <section class="verdict" aria-labelledby="verdict-title">
 	<h2 id="verdict-title" class="eyebrow" tabindex="-1">Verdict</h2>
-	<!-- Max's framing sentence. It carries no numbers: every figure below comes from engine/copy.js (RULES section 7). -->
-	<p class="lead">[MAX: verdict sentence. What the number below means for the person about to launch; no figures.]</p>
+	<!-- Max's framing sentence (2026-12-12). It carries no figures: every number below comes from engine/copy.js (RULES section 7). -->
+	<p class="lead">
+		Fix the links in the first two rows before launch; the rest are reporting hygiene. Every number below comes from your paste and the
+		four answers above.
+	</p>
 	{#if m}
 		<p class="headline">
 			<span class="ll-headline-number">{num(result.summary.rows.untraceable)}</span>

@@ -92,10 +92,11 @@
 <div class="lailara-container">
 	<header class="intro">
 		<p class="eyebrow">Campaign and web analytics</p>
-		<h1 class="title">Tracking Preflight</h1>
-		<!-- Draft lede, replaced by Max's sentence: "Paste the campaign links you are about to ship. The screen counts how many
-		     will report in GA4 as Unassigned, (not set) or without their campaign, and gives the fix for each." -->
-		<p class="lede">[MAX: intro sentence. What the page does and who it is for, in one or two sentences.]</p>
+		<h1 class="title">UTM Check</h1>
+		<p class="lede">
+			Paste the campaign links you are about to launch. UTM Check reads the UTM tags the way GA4 will, tells you which links will land
+			in Unassigned or Direct, and names the one fix for each. Nothing you paste leaves this page.
+		</p>
 		<p class="privacy">Nothing you paste leaves this page. The screen runs in your browser and the page sends no data anywhere.</p>
 	</header>
 
