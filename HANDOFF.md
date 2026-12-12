@@ -9,6 +9,13 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 — Reviewed, amended, published
+
+- /ce:code-review and /improve are done and recorded in project-health.md. PR #7 changed the V2 total to sum the shown buckets and made a header-only paste give no verdict.
+- Owner rulings were merged in PR #8 and logged in RULES and DECISIONS. SA counts only Google Ads links with no UTMs. Spend that cannot be read is listed by line (P5, V7). Both were confirmed on the live page.
+- The repo is public, with a description, homepage and six topics (Campaign Math's). The website card is on /work beside Campaign Math (lailara-website PR #23). The profile README row is pushed.
+- **Next:** the engineering follow-ups under "Code review follow-ups" in PLAN.md, and the SvelteKit 3 upgrade on its own branch.
+
 ## 2026-12-12 — Launched at utmcheck.lailarallc.com
 
 - **Live:** https://utmcheck.lailarallc.com returns 200 and is indexable. The Links table fits at 1440 (1135/1135) and the page is 375 wide at 375 with nothing scrolling sideways. PRs #5 and #6 are merged.
