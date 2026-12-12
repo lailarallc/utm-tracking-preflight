@@ -46,7 +46,7 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - [x] RULES.md and expectations are committed before the engine, as the git history shows.
 - [x] Readiness gate passes: classes 1, 2a and 2b match pre-registration; zero false positives on truth-clean sessions; the fixture passes; byte-identical reruns.
 - [x] All five views render at 1440 and 375. The privacy sentinel test passes under the CSP.
-- [ ] verify and build CI green.
+- [x] verify and build CI green.
 
 ---
 
