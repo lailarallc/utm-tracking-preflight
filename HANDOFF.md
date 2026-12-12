@@ -9,6 +9,12 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 — Links table stacks at 640px and below; duplicate privacy line removed
+
+- **Owner rulings applied:** the Links table stacks as labeled blocks on phones, the standalone privacy line is gone, and "Check before launch" stays.
+- **Checked:** at 375 the page is 375 wide on landing and results, and nothing scrolls sideways. At 1440 the table geometry is identical to the previous build. `npm test` gives 94 pass and 1 skip. `npm run test:browser` passes 8/8, and its 375 gate now checks for sideways scroll boxes.
+- **Open for owner:** there is no sort on phones, because the header is hidden. At 1440 the Links box scrolls 46px sideways; this was already the case.
+
 ## 2026-12-12 — Renamed to UTM Check; Max audit fixes; preview redeployed
 
 - **Name:** UTM Check, which screened clean (docs/name-screen.md). The title, h1, header tool name, canonical and README are renamed. The preview project_name is `utmcheck`.
