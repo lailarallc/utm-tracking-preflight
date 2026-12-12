@@ -56,3 +56,15 @@ quarto" or "scope, scrollytelling, decoration"]
 **Status:** Resolved (bound met); timing is machine-sensitive
 
 **Tags:** performance, svelte 5, table layout, large paste
+
+### 2026-12-12 — CI could not install Chromium on ubuntu-latest
+
+**Attempted:** the build job on `ubuntu-latest` ran `npx playwright-core install --with-deps chromium` (Playwright 1.60.0, the fleet version).
+
+**Why it didn't work:** `ubuntu-latest` now resolves to Ubuntu 26.04. Playwright 1.60 reports "does not support chromium on ubuntu26.04-x64" and exits 1. The build itself succeeded.
+
+**What we tried instead:** the build job is pinned to `ubuntu-24.04`, and the verify job stays on `ubuntu-latest`. No other fleet workflow uses Playwright (checked 2026-12-12).
+
+**Status:** Resolved
+
+**Tags:** ci, github actions, playwright, ubuntu 26.04, runner image
