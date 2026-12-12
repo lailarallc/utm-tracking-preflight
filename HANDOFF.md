@@ -9,6 +9,15 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 — Renamed to UTM Check; Max audit fixes; preview redeployed
+
+- **Name:** UTM Check, which screened clean (docs/name-screen.md). The title, h1, header tool name, canonical and README are renamed. The preview project_name is `utmcheck`.
+- **Max copy:** both [MAX] placeholders were replaced verbatim. The title is "UTM Check | Lailara LLC", with a new dash and title test in tests/static.test.mjs.
+- **Above the fold at 1440x900:** the buttons sit under a 260px paste box, and their bottom edge is at 817px (it was 1393px).
+- **Stopped:** renaming "Check before launch" to "Likely to break". RULES §7 V3 freezes that label. View 5 already had the five classes and the Campaign Math link.
+- **Open for owner:** (1) the header now says "Nothing you paste leaves this page." twice: once at the end of Max's intro, and again in the privacy line under it. (2) At 375px the Links table on the results view still has its own sideways scroll box. The page stays 375 wide, but the new design-system table rule calls for stacking. (3) The old `trackingpreflight` Pages project still exists.
+- **Tests:** `npm test` gives 94 pass and 1 skip. `npm run test:browser` gives 8/8.
+
 ## 2026-12-12 — Preview deploy (pages.dev, noindex); reports for the owner
 
 - **Deploy:** the preview goes to trackingpreflight.pages.dev, noindex and nofollow, with no domain attached (owner). It deploys from main only.

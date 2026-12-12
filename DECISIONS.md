@@ -68,6 +68,15 @@ Each entry:
 - **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
 - **Scope:** page copy and case study.
 
+### 2026-12-12 — Name: UTM Check; Max audit fixes (owner)
+- **Name:** UTM Check, domain utmcheck.lailarallc.com (not attached yet). It screened clean (docs/name-screen.md). This supersedes the 2026-12-11 "Tracking Preflight" ruling. The repo name stays utm-tracking-preflight.
+- **Preview project:** the Cloudflare Pages project_name is now `utmcheck`. A Pages project cannot be renamed, so the deploy job creates a new project. The old `trackingpreflight` project stays until the owner removes it.
+- **Title:** "UTM Check | Lailara LLC", pinned by a static test. That test also checks that visitor-facing copy has no em or en dash. The footer dash became a colon, as on the rest of the fleet.
+- **Paste box:** at desktop widths the buttons sit under a shorter paste box (260px), so Screen links and Load example are above the fold at 1440x900. At 640px and below the source order (paste, questions, buttons) is unchanged.
+- **Not done: "Check before launch" → "Likely to break".** RULES.md is frozen, and section 7 V3 fixes this label (V6 uses the phrase in the hook). Per the owner's instruction, stopped and reported.
+- **View 5 already existed** with classes 4a, 4b, 6, 8 and 9, one line each with the reason, and the Campaign Math link. No change.
+- **Do not:** rename the bucket label without first amending RULES.md through the owner.
+
 ### 2026-12-11 — Name: keep "Tracking Preflight" (owner)
 - **Why:** The owner accepted the risk from the live PRE-FLIGHT Class 42 mark after reading docs/name-screen.md. The fallback, UTM Preflight, carries the same exposure.
 - **Scope:** global. Page title, domain trackingpreflight.lailarallc.com, deploy project_name.

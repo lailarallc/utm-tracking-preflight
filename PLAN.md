@@ -38,7 +38,7 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - Any price, kit or sale. Third-party analytics on the page.
 - A predicted-channel column.
 - **Deferred to v2 (owner, 2026-12-11):** wrong-channel mediums. These are mediums that reach a channel, but the wrong one, such as paid traffic landing in Organic Social. Until then, view 5 names this blind spot.
-- Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy to trackingpreflight.lailarallc.com waits on the owner's publish approval (name ruled 2026-12-11).
+- Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy to utmcheck.lailarallc.com waits on the owner's publish approval (name ruled UTM Check 2026-12-12).
 
 ## Definition of done for this arc
 
