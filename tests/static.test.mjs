@@ -1,0 +1,38 @@
+// U7 / R16, R18, R21: greps over the app's own source (src/lib, src/routes, src/app.html),
+// not the SvelteKit runtime.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { repo } from './helpers.mjs';
+
+const files = ['src/lib', 'src/routes']
+	.flatMap((d) => fs.readdirSync(path.join(repo, d), { recursive: true }).map((f) => path.join(d, String(f))))
+	.filter((f) => /\.(js|svelte)$/.test(f))
+	.concat(['src/app.html']);
+const src = Object.fromEntries(files.map((f) => [f, fs.readFileSync(path.join(repo, f), 'utf8')]));
+const hits = (re) => Object.entries(src).filter(([, t]) => re.test(t)).map(([f]) => f);
+
+test('no network call in app source', () => {
+	assert.deepEqual(hits(/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/), []);
+});
+test('no storage, cookies, service worker or console in app source', () => {
+	assert.deepEqual(hits(/localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker|console\./), []);
+});
+test('no raw HTML rendering of pasted values', () => {
+	assert.deepEqual(hits(/\{@html|innerHTML/), []);
+});
+test('no URL, hash or history writes', () => {
+	assert.deepEqual(hits(/location\.(hash|search|href)\s*=|history\.(push|replace)State|goto\(/), []);
+});
+test('no third-party script or analytics in the page shell', () => {
+	assert.doesNotMatch(src['src/app.html'], /<script|goatcounter|gtag|googletagmanager/i);
+});
+test('page copy has no price, kit, sale or hands-on claim (R18)', () => {
+	const copy = files.filter((f) => f.endsWith('.svelte') || f.endsWith('copy.js'));
+	const bad = copy.filter((f) => /\bprice\b|\bpricing\b|\bkit\b|\bsale\b(?!")|hands-on|\$\s?\d/i.test(src[f].replace(/spring_sale|Spring_Sale/g, '')));
+	assert.deepEqual(bad, []);
+});
+test('corrected URLs and pasted URLs are never rendered as links', () => {
+	assert.deepEqual(hits(/href=\{r\.(url|corrected)\}|href=\{row\./), []);
+});

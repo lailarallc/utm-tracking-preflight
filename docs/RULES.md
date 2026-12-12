@@ -171,4 +171,35 @@ So S5 expects exactly one gap, paypal.com.
 
 ## Amendments
 
-(none)
+
+### 2026-12-11 (U5, before any page or copy code): section 7 added
+
+New section, no change to any class, bucket or settings rule above. It fixes the words the page builds from engine output, so the verdict text is pre-registered like the counts.
+
+## 7. Verdict, fix and hook copy
+
+All copy is built from engine output only. Numbers use en-US grouping (`1,234`); spend uses `$` and whole dollars.
+
+**V1. Verdict sentence.** `{U} of {M} links are untraceable as written: they will report as Unassigned, (not set) or without their campaign.` With `M = 1` the word is `link is`. When `U = 0`: `None of the {M} links is untraceable as written.`
+**V2. Spend line** (only when a spend column exists): `They carry ${u} of ${total} planned spend.` When `U = 0` the line is omitted.
+**V3. Breakdown** (always four items, in this order, summing to M): `Untraceable {U}`, `Check before launch {K}`, `Fragmented reporting {F}`, `Clean {C}`.
+**V4. Settings line.**
+- Blank form: `Settings not checked: the form is blank, so payment-domain exclusions and auto-tagging were skipped.`
+- Otherwise, gaps are listed: one per gateway not excluded, `{domain} is not in your referral exclusions`, and when SA is a gap, `auto-tagging is off while {n} Google Ads links carry no UTMs`. The line reads `Settings: {g} gap(s). {gap}. {gap}.` or `Settings: no gaps found in the answers given.`
+- No gateways given (form not blank): append `No payment domains given, so class 5 was not checked.`
+- Auto-tagging "not sure": append `Auto-tagging unconfirmed: Google Ads links without UTMs are marked to check.`
+**V5. Empty states.** No paste: no verdict. All rows rejected: `No rows could be screened.` A table with no URL column shows the P2 error and no verdict.
+**V6. Hook** (R22): `This found {N} of {M} links that need a fix or a check before launch.` N = M − Clean. Followed by `Campaign Math shows what tracking defects cost once a quarter runs.` and the intake link `https://lailarallc.com/contact` with the text `Ask about a tracking review`. No price.
+
+**Fix per row.** The row's fix is the fix for its first tag in this order: C1, C3, C2B, C7, CA, CU, CD, CK, C2A.
+- C1: `Add utm_medium.` when source is present and medium is not; `Move the parameters before the #.` for (c); `Auto-tagging is off: turn it on in Google Ads, or add utm_source and utm_medium.` for a Google Ads row with auto-tagging off; else `Add utm_source and utm_medium.`
+- C3: `Add utm_source.` when absent or empty; else `Replace the placeholder utm_source "{s}" with the platform name.`
+- C2B: `utm_medium "{m}" with utm_source "{s}" matches no GA4 default channel, so it lands in Unassigned. Use a medium GA4 recognizes.`
+- C7: the RULES C7 text. CU and CA: their RULES texts.
+- CD: `Remove the repeated {name}; Google does not document which value GA4 keeps.`
+- CK: `Write UTM parameter names in lowercase.`
+- C2A: `Use "{canonical}" for utm_{field}; "{value}" splits the report row.` (first non-canonical field in source, medium, campaign order).
+
+**Corrected URL.** Mechanical only when every tag on the row is C2A or CK: utm_ parameter names are lowercased and non-canonical source, medium and campaign values are replaced by the canonical value. All other bytes of the URL are kept. Otherwise the cell is blank. There is no pre-registered medium remap table, so C2B rows get no corrected URL.
+
+**Export columns** (fixed order): `line, url, channel, source, medium, campaign, bucket, tags, fix, corrected_url`.

@@ -68,3 +68,14 @@ test('re-derivation is byte-identical (runs only when QUELLWOOD_RAW points at th
   execFileSync(process.execPath, ['--max-old-space-size=6000', path.join(repo, 'scripts/vendor-quellwood.mjs'), process.env.QUELLWOOD_RAW, process.env.QUELLWOOD_MANIFEST]);
   assert.equal(sha(path.join(repo, 'vendor/quellwood/landing_urls.csv')), before);
 });
+
+test('brand frame under static/lailara matches lailara-frame v1.5.1 (vendor/lailara-frame/MANIFEST.json)', () => {
+  const man = JSON.parse(fs.readFileSync(path.join(repo, 'vendor/lailara-frame/MANIFEST.json'), 'utf8'));
+  assert.equal(man.source_tag, 'v1.5.1');
+  const base = path.join(repo, 'static/lailara');
+  const onDisk = ['lailara-frame.css', 'LICENSE', ...fs.readdirSync(path.join(base, 'fonts')).map((f) => 'fonts/' + f)].sort();
+  assert.deepEqual(onDisk, Object.keys(man.sha256).sort());
+  for (const [f, h] of Object.entries(man.sha256)) assert.equal(sha(path.join(base, f)), h, f);
+  // The corrected 400 cuts; the mislabeled weight-200 file was 28,740 bytes.
+  assert.equal(fs.statSync(path.join(base, 'fonts/source-sans-3-latin.woff2')).size, 15696);
+});

@@ -1,0 +1,42 @@
+{
+  "_source": "docs/RULES.md section 7, hand-written 2026-12-11 before src/lib/engine/copy.js existed. Fixture answers as in fixture.json.",
+  "verdict": "9 of 20 links are untraceable as written: they will report as Unassigned, (not set) or without their campaign.",
+  "spend": "They carry $880 of $2,100 planned spend.",
+  "breakdown": ["Untraceable 9", "Check before launch 6", "Fragmented reporting 3", "Clean 2"],
+  "settings": "Settings: 1 gap. paypal.com is not in your referral exclusions.",
+  "hook": "This found 18 of 20 links that need a fix or a check before launch.",
+  "fixes": {
+    "2": "",
+    "3": "Use \"facebook\" for utm_source; \"Facebook\" splits the report row.",
+    "4": "Use \"facebook\" for utm_source; \"fb\" splits the report row.",
+    "5": "Use \"spring_sale\" for utm_campaign; \"Spring_Sale\" splits the report row.",
+    "6": "Add utm_source and utm_medium.",
+    "7": "Add utm_medium.",
+    "8": "Move the parameters before the #.",
+    "9": "utm_medium \"social_ad\" with utm_source \"meta\" matches no GA4 default channel, so it lands in Unassigned. Use a medium GA4 recognizes.",
+    "10": "utm_medium \"partner\" with utm_source \"partner_network\" matches no GA4 default channel, so it lands in Unassigned. Use a medium GA4 recognizes.",
+    "11": "Replace the placeholder utm_source \"xxx\" with the platform name.",
+    "13": "Replace the placeholder utm_source \"{source}\" with the platform name.",
+    "14": "Add utm_source.",
+    "15": "",
+    "16": "Check the redirect: auto-tagging's gclid must survive it. Test with ?gclid=TeSter-123.",
+    "17": "Check the redirect: auto-tagging's gclid must survive it. Test with ?gclid=TeSter-123.",
+    "18": "Check the redirect: auto-tagging's gclid must survive it. Test with ?gclid=TeSter-123.",
+    "19": "If this is a Google Ads final URL with auto-tagging on, it is fine. Otherwise add utm_source and utm_medium.",
+    "20": "Write UTM parameter names in lowercase.",
+    "21": "Remove the repeated utm_source; Google does not document which value GA4 keeps.",
+    "22": "utm_medium \"social_ad\" with utm_source \"Meta\" matches no GA4 default channel, so it lands in Unassigned. Use a medium GA4 recognizes."
+  },
+  "corrected": {
+    "3": "https://shop.example.com/?utm_source=facebook&utm_medium=paid_social&utm_campaign=spring_sale",
+    "4": "https://shop.example.com/?utm_source=facebook&utm_medium=paid_social&utm_campaign=spring_sale",
+    "5": "https://shop.example.com/?utm_source=facebook&utm_medium=paid_social&utm_campaign=spring_sale",
+    "20": "https://shop.example.com/?utm_source=tiktok&utm_medium=paid_social&utm_campaign=spring_sale",
+    "21": "",
+    "22": "",
+    "6": ""
+  },
+  "blankForm": "Settings not checked: the form is blank, so payment-domain exclusions and auto-tagging were skipped.",
+  "ae3Verdict": "None of the 3 links is untraceable as written.",
+  "ae3Settings": "Settings: 1 gap. paypal.com is not in your referral exclusions."
+}

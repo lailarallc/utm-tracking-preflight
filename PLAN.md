@@ -26,9 +26,9 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - [x] U2. Freeze `docs/RULES.md`, plus the pre-registered expectations: A2a split by variant kind, and A2b both seeded and hand-adjudicated. Also the 20-URL fixture. Commit this before any engine file exists.
 - [x] U3. Pure JS parser and rule engine. Lists are passed in as arguments. Test-first on the fixture. Output is deterministic.
 - [x] U4. Intent tests on Quellwood, which is the readiness gate. A mismatch goes to FAILURES.md and work stops; nothing is tuned.
-- [ ] U5. SvelteKit page shell, inputs and form, a Load example button, and view 1 (the verdict).
-- [ ] U6. Views 2–5, copy buttons, CSV export, the intake link under the hook sentence, and the empty and accessibility states.
-- [ ] U7. CSP headers, the sentinel privacy test, CI (verify and build only until the tool is named), README, and design-gate checks at 1440 and 375.
+- [x] U5. SvelteKit page shell, inputs and form, a Load example button, and view 1 (the verdict).
+- [x] U6. Views 2–5, copy buttons, CSV export, the intake link under the hook sentence, and the empty and accessibility states.
+- [x] U7. CSP headers, the sentinel privacy test, CI (verify and build only until the tool is named), README, and design-gate checks at 1440 and 375.
 - [x] U8. (Not needed: all four hashes matched on 2026-12-11.) Only if U1's hash check fails: regenerate Quellwood at the pinned commit in a throwaway worktree.
 
 ## Out of scope for this arc
@@ -38,15 +38,15 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - Any price, kit or sale. Third-party analytics on the page.
 - A predicted-channel column.
 - **Deferred to v2 (owner, 2026-12-11):** wrong-channel mediums. These are mediums that reach a channel, but the wrong one, such as paid traffic landing in Organic Social. Until then, view 5 names this blind spot.
-- Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy with a domain waits on the name.
+- Launch: Max audit, case study, grid cards, `/publish`, README row. Deploy to trackingpreflight.lailarallc.com waits on the owner's publish approval (name ruled 2026-12-11).
 
 ## Definition of done for this arc
 
 - [x] ANCHORS.md pinned; every vendored file matches its MANIFEST.
 - [x] RULES.md and expectations are committed before the engine, as the git history shows.
 - [x] Readiness gate passes: classes 1, 2a and 2b match pre-registration; zero false positives on truth-clean sessions; the fixture passes; byte-identical reruns.
-- [ ] All five views render at 1440 and 375. The privacy sentinel test passes under the CSP.
-- [ ] verify and build CI green.
+- [x] All five views render at 1440 and 375. The privacy sentinel test passes under the CSP.
+- [x] verify and build CI green.
 
 ---
 

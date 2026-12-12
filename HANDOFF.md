@@ -9,6 +9,17 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-11 — U5–U7 built: page, views, privacy test, CI
+
+- **Branch:** build/page (worktree utm-tracking-preflight-plan), off main 8594e69.
+- **Copy pre-registered first:** RULES section 7 and tests/expectations/copy.json (0da3f3b), before copy.js. Every copy test passed on its first run.
+- **Page:** a SvelteKit 2 static page on the pure engine. It has the verdict and four tabbed views (a select at 375px), copy buttons, CSV export with corrected URLs, and Load example (the 20-row fixture). Lailara frame v1.5.1 is vendored and hash-checked.
+- **Tests:** `npm test` runs 93: 92 pass, 0 fail, 1 skipped (the raw re-derivation). `npm run test:browser` (after `npm run build`) runs 7: sentinel, CSP block, bundled lists, design gate at 1440 and 375, and 5,000 rows. All pass. The 5,000-row timing failed 2 of about 8 runs while this machine was loaded; see FAILURES.
+- **Design gate:** screenshots in test-results/ (gitignored; CI uploads them). No horizontal page scroll at 375. The container is 1200px or less. Touch targets are 44px or more.
+- **Not done (owner):** publishing. There is no deploy job; CI is verify plus build. The deploy and domain jobs follow Payout Math's.
+- **Not run:** /plan-eng-review and /plan-ceo-review (gstack not installed). There has been no Max audit.
+- **Next:** owner approval to publish, then the launch arc: deploy job, Max audit, case study, grid cards.
+
 ## 2026-12-11 — U1–U4 built; readiness gate passes
 
 - **Branch:** build/readiness-gate (worktree utm-tracking-preflight-plan), off main b24cdc4. Not merged yet.

@@ -1,0 +1,60 @@
+name: Verify and build
+
+# Verify and build only. Publishing to Cloudflare Pages is an owner step: the deploy and domain
+# jobs (Payout Math pattern: lailarallc/reusable-workflows pages-deploy.yml@v1, explicit
+# project_name, secrets: inherit, then a non-fatal domain attach) land in the commit the
+# owner approves for trackingpreflight.lailarallc.com. Until then nothing is published.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Third-party actions are pinned to a full commit SHA, with the tag in the trailing comment.
+# Bump the SHA and the comment together.
+jobs:
+  verify:
+    name: Vendor hashes, rules, intent and copy tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: Run the unit, intent and determinism tests (Node built-ins only)
+        run: npm test
+
+  build:
+    name: Build, then prove nothing pasted leaves the page
+    # Pinned: ubuntu-latest is 26.04, which Playwright 1.60 cannot install Chromium on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [verify]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the static site
+        run: npm run build
+      - name: Install headless Chromium for the privacy test (test-only, not shipped)
+        run: npx playwright-core install --with-deps chromium
+      - name: Privacy sentinel, CSP and design-gate checks on the built page
+        run: npm run test:browser
+      - name: Upload the design-gate screenshots
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: design-gate-screenshots
+          path: test-results/*.png
+      - name: Upload the built site
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: site
+          path: build

@@ -1,0 +1,311 @@
+<script>
+	// One route: inputs, the verdict, then views 2-5 as tabs. The paste and answers live
+	// in component state only: never in the URL, storage, cookies or console output.
+	import { tick } from 'svelte';
+	import { screen } from '$lib/engine/verdict.js';
+	import { lists, EXAMPLE_PASTE, EXAMPLE_ANSWERS } from '$lib/lists.js';
+	import Inputs from '$lib/views/Inputs.svelte';
+	import Verdict from '$lib/views/Verdict.svelte';
+	import LinkTable from '$lib/views/LinkTable.svelte';
+	import Variants from '$lib/views/Variants.svelte';
+	import Settings from '$lib/views/Settings.svelte';
+	import CannotSee from '$lib/views/CannotSee.svelte';
+
+	const BLANK = { ownDomains: '', autoTagging: '', gateways: [], otherGateways: '', exclusions: '' };
+	let paste = $state('');
+	let answers = $state({ ...BLANK, gateways: [] });
+	// Raw: the result is replaced whole on each screen, never mutated; deep proxies cost seconds at 5,000 rows.
+	let result = $state.raw(null);
+	let used = $state.raw(null);
+	let status = $state('');
+	let liveMsg = $state('');
+	let tab = $state('links');
+
+	const lines = (s) => String(s ?? '').split(/\r?\n/).map((l) => l.trim().toLowerCase()).filter(Boolean);
+	function engineAnswers(a) {
+		return {
+			ownDomains: lines(a.ownDomains),
+			autoTagging: a.autoTagging,
+			gateways: [...new Set([...a.gateways, ...lines(a.otherGateways)])],
+			exclusions: lines(a.exclusions)
+		};
+	}
+
+	function announce(msg) {
+		// Re-set so a repeated message is still read out.
+		liveMsg = '';
+		tick().then(() => (liveMsg = msg));
+	}
+
+	async function run() {
+		result = null;
+		const n = paste.split(/\r?\n/).filter((l) => l.trim()).length;
+		if (!n) {
+			status = '';
+			announce('Paste at least one link to screen.');
+			return;
+		}
+		status = `Screening ${n.toLocaleString('en-US')} ${n === 1 ? 'line' : 'lines'}…`;
+		await tick();
+		await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+		used = engineAnswers(answers);
+		result = screen(paste, used, lists);
+		status = '';
+		announce(result.error ? result.error : `Screened ${result.rows.length} links.`);
+		tab = 'links';
+		// Take the reader (and screen-reader focus) to the result, which sits below the form.
+		await tick();
+		const h = document.getElementById('verdict-title');
+		h?.focus({ preventScroll: true });
+		h?.scrollIntoView({ block: 'start' });
+	}
+
+	function loadExample() {
+		paste = EXAMPLE_PASTE;
+		answers = { ...EXAMPLE_ANSWERS, gateways: [...EXAMPLE_ANSWERS.gateways] };
+		run();
+	}
+	function clearAll() {
+		paste = '';
+		answers = { ...BLANK, gateways: [] };
+		result = null;
+		status = '';
+		announce('Cleared.');
+	}
+
+	const TABS = [
+		['links', 'Links'],
+		['variants', 'Variants'],
+		['settings', 'Settings'],
+		['cannot', 'What this cannot see']
+	];
+	function tabKey(e, i) {
+		const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+		if (!k) return;
+		e.preventDefault();
+		const next = TABS[(i + k + TABS.length) % TABS.length][0];
+		tab = next;
+		document.getElementById(`tab-${next}`)?.focus();
+	}
+</script>
+
+<div class="lailara-container">
+	<header class="intro">
+		<p class="eyebrow">Campaign and web analytics</p>
+		<h1 class="title">Tracking Preflight</h1>
+		<p class="lede">
+			Paste the campaign links you are about to ship. The screen counts how many will report in GA4 as Unassigned, (not set)
+			or without their campaign, and gives the fix for each.
+		</p>
+		<p class="privacy">Nothing you paste leaves this page. The screen runs in your browser and the page sends no data anywhere.</p>
+	</header>
+
+	<section class="block" aria-label="Links and settings to screen">
+		<Inputs bind:paste bind:answers onscreen={run} onexample={loadExample} onclear={clearAll} />
+	</section>
+
+	<div class="sr-only" aria-live="polite">{liveMsg}</div>
+
+	{#if status}
+		<p class="status">{status}</p>
+	{/if}
+
+	{#if result}
+		{#if result.error}
+			<p class="alert error" role="alert">{result.error}</p>
+		{:else}
+			{#if result.rejected.length}
+				<p class="alert warn">
+					Not screened and not counted: {result.rejected.length === 1 ? 'line' : 'lines'}
+					{result.rejected.map((r) => r.line).join(', ')}. Each is not an absolute http or https URL.
+				</p>
+			{/if}
+			{#if result.columns.url}
+				<p class="cols">
+					Read the URL from column “{result.columns.url}”{#if result.columns.spend}, spend from “{result.columns.spend}”{/if}{#if result.columns.channel},
+						channel from “{result.columns.channel}”{/if}.
+				</p>
+			{/if}
+
+			<section class="block">
+				<Verdict {result} answers={used} />
+			</section>
+
+			{#if result.rows.length}
+				<section class="block views">
+					<div class="tabs" role="tablist" aria-label="Detail views">
+						{#each TABS as [key, label], i (key)}
+							<button
+								type="button"
+								role="tab"
+								id="tab-{key}"
+								aria-selected={tab === key}
+								aria-controls="panel-{key}"
+								tabindex={tab === key ? 0 : -1}
+								onclick={() => (tab = key)}
+								onkeydown={(e) => tabKey(e, i)}
+							>
+								{label}{#if key === 'variants'}&nbsp;({result.clusters.length}){/if}
+							</button>
+						{/each}
+					</div>
+					<label class="tab-select">
+						<span>View</span>
+						<select bind:value={tab}>
+							{#each TABS as [key, label] (key)}<option value={key}>{label}</option>{/each}
+						</select>
+					</label>
+
+					<div class="panel" role="tabpanel" id="panel-{tab}" aria-labelledby="tab-{tab}">
+						{#if tab === 'links'}
+							<LinkTable {result} answers={used} {announce} />
+						{:else if tab === 'variants'}
+							<Variants {result} {announce} />
+						{:else if tab === 'settings'}
+							<Settings {result} answers={used} />
+						{:else}
+							<CannotSee {result} />
+						{/if}
+					</div>
+				</section>
+			{/if}
+		{/if}
+	{/if}
+</div>
+
+<style>
+	.intro {
+		max-width: var(--ll-content-measure);
+		margin-bottom: var(--ll-space-xl);
+	}
+	.eyebrow {
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ll-red-42);
+		margin: 0 0 var(--ll-space-md);
+	}
+	.title {
+		font-family: var(--ll-serif);
+		font-size: 44px;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		color: var(--ll-london-5);
+		margin: 0 0 var(--ll-space-base);
+	}
+	.lede {
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--ll-london-20);
+		margin: 0 0 var(--ll-space-sm);
+	}
+	.privacy {
+		font-size: 15px;
+		color: var(--ll-london-35);
+		margin: 0;
+	}
+	.block {
+		border-top: 1px solid var(--ll-london-85);
+		padding-top: var(--ll-space-xl);
+		margin-bottom: var(--ll-space-2xl);
+	}
+	.status {
+		font-size: 15px;
+		color: var(--ll-london-35);
+	}
+	.cols {
+		font-size: 14px;
+		color: var(--ll-london-35);
+		margin: 0 0 var(--ll-space-base);
+	}
+	.alert {
+		font-size: 14px;
+		padding: 12px 16px;
+		border-radius: var(--ll-radius);
+		max-width: var(--ll-body-max-width-wide);
+		margin: 0 0 var(--ll-space-base);
+	}
+	.alert.error {
+		background: var(--ll-red-95);
+		border: 1px solid var(--ll-red-85);
+		color: var(--ll-red-18);
+	}
+	.alert.warn {
+		background: var(--ll-sg-95);
+		border: 1px solid var(--ll-sg-85);
+		color: var(--ll-sg-20);
+	}
+	.tabs {
+		display: flex;
+		gap: var(--ll-space-lg);
+		border-bottom: 1px solid var(--ll-london-85);
+		margin-bottom: var(--ll-space-lg);
+	}
+	.tabs button {
+		font-family: var(--ll-sans);
+		font-size: 15px;
+		background: transparent;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		color: var(--ll-london-20);
+		min-height: 44px;
+		padding: 0 2px;
+		cursor: pointer;
+	}
+	.tabs button:hover {
+		color: var(--ll-red-42);
+	}
+	.tabs button[aria-selected='true'] {
+		color: var(--ll-london-5);
+		font-weight: 600;
+		border-bottom-color: var(--ll-red-42);
+	}
+	.tabs button:focus-visible,
+	select:focus-visible {
+		outline: 2px solid var(--ll-london-5);
+		outline-offset: 2px;
+	}
+	.tab-select {
+		display: none;
+	}
+	select {
+		font-family: var(--ll-sans);
+		font-size: 15px;
+		min-height: 44px;
+		padding: 8px 12px;
+		border: 1px solid var(--ll-london-85);
+		border-radius: var(--ll-radius);
+		background: #ffffff;
+		color: var(--ll-london-20);
+		width: 100%;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	@media (max-width: 640px) {
+		.title {
+			font-size: 30px;
+		}
+		.lede {
+			font-size: 15px;
+		}
+		.tabs {
+			display: none;
+		}
+		.tab-select {
+			display: flex;
+			flex-direction: column;
+			gap: var(--ll-space-xs);
+			font-size: 14px;
+			font-weight: 600;
+			margin-bottom: var(--ll-space-lg);
+		}
+	}
+</style>
