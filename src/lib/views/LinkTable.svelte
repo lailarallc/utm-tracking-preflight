@@ -73,7 +73,8 @@
 <div class="scroll" role="region" aria-label="Screened links" tabindex="0">
 	<!-- Explicit roles: the phone layout sets display: block, which strips implicit table roles in some browsers. -->
 	<table role="table">
-		<!-- Fixed widths: auto table layout over thousands of rows costs seconds of layout. -->
+		<!-- Fixed widths: auto table layout over thousands of rows costs seconds of layout. They sum to 1,132px,
+		     inside the 1,135px box at 1440, so the table does not scroll sideways (owner, 2026-12-12). -->
 		<colgroup>
 			<col class="c-line" /><col class="c-url" /><col class="c-src" /><col class="c-src" /><col class="c-camp" /><col class="c-res" /><col class="c-tag" /><col class="c-fix" />
 		</colgroup>
@@ -145,7 +146,6 @@
 	table {
 		border-collapse: collapse;
 		width: 100%;
-		min-width: 1180px;
 		font-size: 13px;
 		table-layout: fixed;
 	}
@@ -153,7 +153,7 @@
 		width: 52px;
 	}
 	.c-url {
-		width: 270px;
+		width: 250px;
 	}
 	.c-src {
 		width: 100px;
@@ -165,10 +165,10 @@
 		width: 150px;
 	}
 	.c-tag {
-		width: 140px;
+		width: 130px;
 	}
 	.c-fix {
-		width: 258px;
+		width: 240px;
 	}
 	td {
 		overflow-wrap: anywhere;

@@ -202,14 +202,15 @@ for (const [name, viewport] of [
 			else await page.selectOption('.tab-select select', key);
 			await page.locator(`#panel-${key}`).waitFor();
 			assert.ok((await page.locator(`#panel-${key}`).innerText()).trim().length > 0, `${key} is empty`);
-			if (name === '375') {
-				// Design system, Tables -> Mobile: nothing on the page scrolls sideways, inside a box or otherwise.
+			{
+				// Nothing on the page scrolls sideways, inside a box or otherwise: at 375 (design system,
+				// Tables -> Mobile) and at 1440, where the Links columns fit their box (owner, 2026-12-12).
 				const sideways = await page.evaluate(() =>
 					[...document.querySelectorAll('body *')]
 						.filter((e) => e.scrollWidth > e.clientWidth + 1 && ['auto', 'scroll'].includes(getComputedStyle(e).overflowX))
 						.map((e) => `${e.tagName}.${e.className} ${e.scrollWidth}/${e.clientWidth}`)
 				);
-				assert.deepEqual(sideways, [], `${key} at 375 has a sideways scroll box`);
+				assert.deepEqual(sideways, [], `${key} at ${name} has a sideways scroll box`);
 			}
 			await page.screenshot({ path: path.join(OUT, `${key}-${name}.png`), fullPage: true });
 		}
