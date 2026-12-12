@@ -19,9 +19,10 @@ setting fixes each?
 
 ## Stack and tools
 
-- Proposed (confirm in /ce plan): static site, all logic client-side; SvelteKit
-  static build + Cloudflare Pages via the org reusable deploy workflow, the
-  Payout Math (rebate-payout-validator) pattern
+- Static site, all logic client-side: SvelteKit 2 static build (adapter-static)
+  on Cloudflare Pages project `utmcheck`, deployed by the org reusable deploy
+  workflow, the Payout Math (rebate-payout-validator) pattern. Live at
+  utmcheck.lailarallc.com (2026-12-12).
 - Design system: lailara-frame, as-is
 - Database: none. Backend: none.
 
