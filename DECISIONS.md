@@ -68,6 +68,12 @@ Each entry:
 - **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
 - **Scope:** page copy and case study.
 
+### 2026-12-12 — Launched at utmcheck.lailarallc.com; Links table fits at 1440 (owner)
+- **Launch:** the domain is attached by Payout Math's domain job, copied line for line. noindex is removed from the page and the headers, and the browser test now asserts the page is indexable with its canonical on the domain. The domain returned 200 on 2026-12-12, with no robots meta tag or header.
+- **1440 fit:** URL 250, Class 130, Fix 240 (sum 1,132 in a 1,135px box), and no min-width. The design gate checks for sideways scroll boxes at 1440 and 375.
+- **Website cards (owner step 3): not done.** /campaign-analytics was retired in site redo slice 8 (it redirects 301 to /work), and /work has had no free tools row since then. Waiting for the owner to say where the card goes.
+- **/publish: gate failed.** project-health.md lists no /ce:code-review and no /improve for this project. The repo stays private.
+
 ### 2026-12-12 — Links table stacks on phones; one privacy line (owner)
 - **Links table:** at 640px and below each row is a labeled block, per the design system's Tables → Mobile rule. The URL is the unlabeled first line. Empty cells are hidden, the header is visually hidden, and explicit table roles are set. There is no scroll box and no min-width. Desktop is unchanged, and the 1440 column and row geometry matches the previous build exactly.
 - **Test:** the 375 design gate now fails if any element on any view scrolls sideways. It fails on the old table and passes on the new one.

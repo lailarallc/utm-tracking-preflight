@@ -9,6 +9,12 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 — Launched at utmcheck.lailarallc.com
+
+- **Live:** https://utmcheck.lailarallc.com returns 200 and is indexable. The Links table fits at 1440 (1135/1135) and the page is 375 wide at 375 with nothing scrolling sideways. PRs #5 and #6 are merged.
+- **Blocked (owner):** the website card has no target (see DECISIONS). /publish failed its gate because there is no code review or /improve on record. The profile README row is waiting on /publish, because its repo link would 404 while the repo is private.
+- **Next:** run /ce:code-review and /improve, then /publish, then the profile README row. The website card waits on the owner's placement.
+
 ## 2026-12-12 — Links table stacks at 640px and below; duplicate privacy line removed
 
 - **Owner rulings applied:** the Links table stacks as labeled blocks on phones, the standalone privacy line is gone, and "Check before launch" stays.
