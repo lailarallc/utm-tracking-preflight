@@ -73,3 +73,9 @@ test('export: fixed columns, fix and corrected URL per row', () => {
 test('export bytes identical across two runs (R17)', () => {
   assert.equal(toCsv(screen(paste, F.answers, L), F.answers), toCsv(screen(paste, F.answers, L), F.answers));
 });
+
+test('V2 total is the sum of the whole-dollar bucket figures shown', () => {
+  const half = screen('url,spend\nhttps://a.com/,0.5\nhttps://b.com/?utm_source=x&utm_medium=email,0.5', {}, L);
+  const shown = breakdown(half).reduce((a, b) => a + Math.round(b.spend), 0);
+  assert.equal(spendLine(half), `They carry $${Math.round(half.summary.spend.untraceable)} of $${shown} planned spend.`);
+});

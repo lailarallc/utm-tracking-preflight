@@ -40,6 +40,25 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 - **Deferred to v2 (owner, 2026-12-11):** wrong-channel mediums. These are mediums that reach a channel, but the wrong one, such as paid traffic landing in Organic Social. Until then, view 5 names this blind spot.
 - Launch: Max audit, case study, grid cards, `/publish`, README row. Deployed to utmcheck.lailarallc.com 2026-12-12 (owner). Still open: /publish (needs /ce:code-review and /improve), website card placement, profile README row.
 
+## Code review follow-ups (/ce:code-review 2026-12-12)
+
+The review fixed two findings: V2's total is now the sum of the whole-dollar bucket figures shown, and a paste that is only a header now gives no verdict (V5). The rest are logged here and not fixed.
+
+**For owner ruling** (each would change frozen RULES or §7 copy):
+- [ ] SA gap with UTM-tagged Google Ads rows. "off" plus any Google Ads row counts as a gap (RULES SA), but the gap sentence counts only bare rows. So a paste where every Google Ads link has UTMs prints "auto-tagging is off while 0 Google Ads links carry no UTMs" and counts 1 gap. SA's own words ("those rows are already C1") assume the rows are bare, so the rule contradicts itself here. Recommended: the gap fires only when a bare Google Ads row exists.
+- [ ] Spend that does not parse becomes $0 with no warning. €500, £700, (100) and 1.234,50 all fail toNumber or misparse. Recommended: count the spend cells that did not parse and say so, the way rejected rows are reported.
+
+**Engineering, no ruling needed:**
+- [ ] rules.js: `channelReached` (line 99) is computed and never read. Remove it.
+- [ ] `normDomain` is duplicated in verdict.js and rules.js, and `dec` in copy.js and parse.js. The fragment-UTM test is copied in copy.js, so the fix text and the C1(c) tag can drift apart. Share one copy of each.
+- [ ] Tests:
+  - Which channel `manualChannel` reaches, per rule.
+  - A bare gclid row on an unlabelled line with auto-tagging off.
+  - `autoTaggingGap` for on, not sure and blank.
+  - `toCsv` with answers.
+  - `correctedUrl` with encoded values.
+- [ ] Hardening: pin the reusable deploy workflow by SHA, or pass only the two Cloudflare secrets instead of `secrets: inherit`.
+
 ## Definition of done for this arc
 
 - [x] ANCHORS.md pinned; every vendored file matches its MANIFEST.
