@@ -8,7 +8,7 @@ Screened 2026-12-11, before the name appears on any page. This is a record of wh
 
 ## Result: does not screen clean (medium risk)
 
-The name is **not on any page**, and stays off every page until the owner rules on it. Nothing in the readiness-gate build uses it.
+As screened on 2026-12-11, before the ruling: the name was on no page. Since the ruling above it is on the page (U5).
 
 ## Findings
 

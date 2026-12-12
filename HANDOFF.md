@@ -9,6 +9,14 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 — Preview deploy (pages.dev, noindex); reports for the owner
+
+- **Deploy:** the preview goes to trackingpreflight.pages.dev, noindex and nofollow, with no domain attached (owner). It deploys from main only.
+- **Placeholders for Max:** [MAX: intro sentence] in src/routes/+page.svelte and [MAX: verdict sentence] in src/lib/views/Verdict.svelte. Do not attach the domain while either is on the page.
+- **Design gate:** the browser suite passes 8/8. A cold read by a fresh agent narrowly passed. Its open copy and IA findings are listed in the owner report; only the verdict's scroll offset was fixed.
+- **Flake fixed:** the sentinel test's baseline is now taken at networkidle (see FAILURES).
+- **Next (owner):** write the two sentences and rule on the cold-read findings. Then a launch commit attaches the domain and removes noindex together with its test.
+
 ## 2026-12-11 — U5–U7 built: page, views, privacy test, CI
 
 - **Branch:** build/page (worktree utm-tracking-preflight-plan), off main 8594e69.

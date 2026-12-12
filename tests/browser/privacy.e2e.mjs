@@ -70,7 +70,9 @@ async function openPage(viewport = { width: 1440, height: 900 }) {
 	page.on('request', (r) => requests.push({ url: r.url(), body: r.postData() ?? '' }));
 	page.on('console', (m) => consoleLines.push(`${m.type()}: ${m.text()}`));
 	page.on('pageerror', (e) => consoleLines.push(`pageerror: ${e.message}`));
-	await page.goto(`http://127.0.0.1:${port}/`);
+	// networkidle, not load: SvelteKit imports its route chunk just after load, which raced the
+	// "no requests after load" baseline (seen 2026-12-12 as nodes/1.js counted after load).
+	await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
 	return { context, page, requests, consoleLines };
 }
 
@@ -213,6 +215,12 @@ for (const [name, viewport] of [
 		await context.close();
 	});
 }
+
+// Preview only (owner, 2026-12-12). Remove together with the meta tag and header when the domain is attached.
+test('the preview build is noindex, nofollow in both the page and the headers', () => {
+	assert.match(fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
+	assert.match(fs.readFileSync(path.join(BUILD, '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
+});
 
 test('a 5,000-row paste never blocks input for a second, and every row reaches the table', async () => {
 	const N = 5000;

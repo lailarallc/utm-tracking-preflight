@@ -82,6 +82,14 @@ Each entry:
 - **Scope:** RULES.md, vendor/, the engine.
 - **Do not:** add an alias, placeholder or shortener after seeing engine output on Quellwood without a RULES.md Amendment.
 
+### 2026-12-12 — Preview deploy to pages.dev only; SvelteKit 3 not now (owner)
+- **Preview deploy:** the owner approved deploying to trackingpreflight.pages.dev only. The deploy job is Payout Math's (reusable pages-deploy.yml@v1, project_name trackingpreflight, secrets: inherit) and runs only on main.
+- **No domain:** the domain job is left out. trackingpreflight.lailarallc.com is not attached.
+- **noindex, nofollow:** set by a robots meta tag and an X-Robots-Tag header. A browser test checks both, so they cannot be dropped by accident. Remove them, and that test, in the commit that attaches the domain.
+- **Copy placeholders:** the intro lede and a verdict lead sentence are [MAX: ...] placeholders for the owner to write. The draft lede is kept in an HTML comment. The computed verdict sentence and its figures stay, because they are pre-registered (RULES section 7) and fed by the engine. Changing them would need a RULES amendment.
+- **SvelteKit 3: not now (owner).** The page stays on SvelteKit 2.x. The npm audit advisories cover server features this static page does not use.
+- **Do not:** attach the domain, remove noindex, or ship with a [MAX: ...] placeholder visible except on the pages.dev preview.
+
 ### 2026-12-11 — Build forks during U5–U7 (doctrine-derived; for Max's review)
 - **Verdict copy pre-registered.** RULES.md section 7 (verdict, settings, fix and hook strings) and tests/expectations/copy.json were committed (0da3f3b) before copy.js existed. This is logged under Amendments as an addition; no class or bucket rule changed.
 - **Verdict wording:** "untraceable as written: they will report as Unassigned, (not set) or without their campaign". This replaces the brief's "Direct": a bare link clicked in Meta can arrive as facebook.com / referral, which is Organic Social, so the sentence claims only what the rules show.
