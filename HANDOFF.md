@@ -9,6 +9,29 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-12 17:30 (wrap)
+
+**Started from:** UTM Check was live at utmcheck.lailarallc.com and the repo was private. The website card had no placement yet, and /publish had failed its gate.
+
+**Did:**
+- Ran /ce:code-review (three reviewers) and /improve, and recorded both in project-health.md.
+- PR #7: the V2 total now sums the shown bucket figures, and a header-only paste gives no verdict.
+- PR #8 (owner rulings): SA counts only Google Ads links with no UTMs, and unreadable spend is listed by line (P5, V7). Both are logged in RULES and DECISIONS and confirmed on the live page.
+- lailara-website PR #23: the UTM Check card on /work beside Campaign Math, checked at 1440 and 375.
+- The repo is public, with description, homepage and topics (data-quality, ga4, marketing-attribution, sveltekit, campaign-tracking, utm).
+- Pushed the profile README row. Every link returns 200.
+
+**State:** everything is merged, deployed and public. No branches or worktrees are left open.
+
+**Next:**
+- Do the engineering follow-ups in PLAN.md "Code review follow-ups":
+  - Remove the dead `channelReached`.
+  - Share one copy of `normDomain`, `dec` and the fragment test.
+  - Add the listed tests.
+  - Pin the deploy workflow.
+- Tracked sibling: weight cells still use the lenient toNumber, which silently nulls `€`/`(100)` and misreads `1.234,50`. Weight totals are not shown anywhere today, so nothing visible is wrong, but bring weight under P5 if a weighted view is ever added.
+- Upgrade to SvelteKit 3 on its own branch.
+
 ## 2026-12-12 — Reviewed, amended, published
 
 - /ce:code-review and /improve are done and recorded in project-health.md. PR #7 changed the V2 total to sum the shown buckets and made a header-only paste give no verdict.
