@@ -9,8 +9,8 @@ repo lailarallc/campaign-attribution-audit). A paste-and-screen page: the user
 pastes the campaign URL list they are about to ship, answers four questions
 about their GA4 property, and reads how many links will land in Unassigned,
 Direct or (not set), and which one setting fixes each. Deterministic rules,
-all client-side, nothing pasted leaves the page. Working name Tracking
-Preflight; the repo name is permanent and is not the tool name. Source brief:
+all client-side, nothing pasted leaves the page. Tool name UTM Check
+(owner, 2026-12-12); the repo name is permanent and is not the tool name. Source brief:
 docs/BRIEF.md.
 
 **Business question this project answers:** Of the links you are about to

@@ -1,3 +1,43 @@
+# Name screen: "UTM Check" (fallback "Link Check")
+
+Screened 2026-12-12, after the owner's name ruling and before the name went on the page. This is a record of what was found, not legal advice. It supersedes the "Tracking Preflight" ruling below, which is kept as history.
+
+## Owner ruling (2026-12-12)
+
+**UTM Check** (fallback Link Check), if it screens clean. The domain will be utmcheck.lailarallc.com. The repo name stays utm-tracking-preflight.
+
+## Result: screens clean (low risk)
+
+No registered or pending mark and no product with this exact name turned up. Both words are descriptive, so the name is weak as a mark but carries little conflict risk. The fallback was not needed and was screened only lightly.
+
+## Findings
+
+**1. No mark found (SNIP, web search)**
+- A search for "UTM Check" / "UTMCHECK" as a trademark returned no USPTO record. Third-party trademark aggregators showed only unrelated marks (U CHECK, UCHECK).
+- Contrast: "Tracking Preflight" ran into a live PRE-FLIGHT Class 42 registration (below). No equivalent was found here.
+
+**2. Same-function descriptive use (SNIP)**
+- Plausible Analytics has a free "UTM checker" page (https://plausible.io/utm-checker). It is descriptive page copy inside the Plausible brand, not a product name, but it does the same job, and searchers will see it next to ours.
+- Google Workspace Marketplace lists a "UTM Parameter Checker" add-on. It is also descriptive.
+- Shopify app "UTM Health" (a different name, same niche).
+
+**3. No exact-name product (SNIP)**
+- No business, app or extension called "UTM Check" or "utmcheck" was found. The closest results were unrelated apps (My MedCheck, UTM Reporting for marine surveys).
+
+**4. Fallback "Link Check"**
+- No live "LINK CHECK" mark was found for software or analytics. "HTML LINK CHECKER" (75640827) is abandoned. A pending single-word LINK application (50181520) covers marketing-attribution software. "Link checker" is also the generic name for broken-link tools.
+
+## Not checked
+
+- A direct search of the USPTO database (tmsearch.uspto.gov). Only web search and aggregators were used.
+- Non-US marks, domain WHOIS, Chrome Web Store and GitHub exact-name searches.
+
+## Owner note
+
+The rename went ahead because nothing blocking was found. The open risk is search confusion with Plausible's "UTM checker" page, not a trademark.
+
+---
+
 # Name screen: "Tracking Preflight" (fallback "UTM Preflight")
 
 Screened 2026-12-11, before the name appears on any page. This is a record of what was found, not legal advice.
