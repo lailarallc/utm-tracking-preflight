@@ -70,7 +70,9 @@ async function openPage(viewport = { width: 1440, height: 900 }) {
 	page.on('request', (r) => requests.push({ url: r.url(), body: r.postData() ?? '' }));
 	page.on('console', (m) => consoleLines.push(`${m.type()}: ${m.text()}`));
 	page.on('pageerror', (e) => consoleLines.push(`pageerror: ${e.message}`));
-	await page.goto(`http://127.0.0.1:${port}/`);
+	// networkidle, not load: SvelteKit imports its route chunk just after load, which raced the
+	// "no requests after load" baseline (seen 2026-12-12 as nodes/1.js counted after load).
+	await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
 	return { context, page, requests, consoleLines };
 }
 

@@ -68,3 +68,15 @@ quarto" or "scope, scrollytelling, decoration"]
 **Status:** Resolved
 
 **Tags:** ci, github actions, playwright, ubuntu 26.04, runner image
+
+### 2026-12-12 — Sentinel test counted the page's own route chunk as a request after load
+
+**Attempted:** recording the "no requests after load" baseline right after `page.goto` resolved on the load event.
+
+**Why it didn't work:** SvelteKit sometimes imports its route chunk (`nodes/1.js`) just after load. The test then counted one extra same-origin GET (14 against 13). That GET carried no sentinel and happened before any input, so this was a race in the test, not a leak.
+
+**What we tried instead:** the baseline is now taken after `networkidle`. The sentinel and request-count assertions are unchanged. Three consecutive runs passed 8 of 8.
+
+**Status:** Resolved
+
+**Tags:** playwright, sveltekit, hydration, flaky test, privacy sentinel
