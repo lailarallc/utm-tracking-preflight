@@ -38,7 +38,7 @@ export function settingsGaps(r) {
   const gaps = (s.gatewayGaps ?? []).map((d) => `${d} is not in your referral exclusions`);
   if (s.autoTaggingGap) {
     const n = r.rows.filter((x) => x.googleAds && !x.source && !x.medium).length;
-    gaps.push(`auto-tagging is off while ${num(n)} Google Ads links carry no UTMs`);
+    gaps.push(`auto-tagging is off while ${num(n)} Google Ads ${n === 1 ? 'link carries' : 'links carry'} no UTMs`);
   }
   return gaps;
 }

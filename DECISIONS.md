@@ -134,6 +134,20 @@ Each entry:
 
 ---
 
+### 2026-12-12 — Auto-tagging gap counts only Google Ads links with no UTMs (owner ruling)
+- **Decision:** "off" is a settings gap only when at least one Google Ads link has no utm_source and no utm_medium. The gap sentence counts those links and never reads 0.
+- **Why:** the old SA rule said those rows "are already C1", which only holds for bare rows. A paste whose Google Ads links all carried UTMs printed "0 Google Ads links carry no UTMs" as 1 gap. Found by /ce:code-review.
+- **Scope:** RULES SA and V4; verdict.js, copy.js, Settings.svelte.
+- **Do not:** count a Google Ads row that has UTMs toward the auto-tagging gap.
+
+### 2026-12-12 — Unreadable spend is listed, never summed as $0 (owner ruling)
+- **Decision:** spend is read only as a plain dollar amount. Other non-blank spend cells on screened rows are listed by line number in a notice beside the rejected rows (RULES P5, V7).
+- **Why:** stripping only `$`, commas and spaces turned other currencies and parentheses into silent $0, and read 1.234,50 as 1.2345. A figure the reader cannot see was dropped must not shrink the spend line. Converting currencies was not considered: the page has no rate to convert with.
+- **Scope:** parse.js (toSpend), verdict.js (unreadSpend), +page.svelte. Weight cells are unchanged.
+- **Do not:** guess a currency or a decimal convention.
+
+---
+
 ## Data & Schema
 
 [Decisions about data sources, schemas, transformations]

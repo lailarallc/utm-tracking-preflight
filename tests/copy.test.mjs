@@ -79,3 +79,24 @@ test('V2 total is the sum of the whole-dollar bucket figures shown', () => {
   const shown = breakdown(half).reduce((a, b) => a + Math.round(b.spend), 0);
   assert.equal(spendLine(half), `They carry $${Math.round(half.summary.spend.untraceable)} of $${shown} planned spend.`);
 });
+
+test('SA (amended 2026-12-12): auto-tagging off is a gap only when a Google Ads link has no UTMs', () => {
+  const off = { ownDomains: [], autoTagging: 'off', gateways: [], exclusions: [] };
+  const tagged = screen('url,channel\nhttps://a.com/?utm_source=google&utm_medium=cpc,Google Ads', off, L);
+  assert.equal(tagged.settings.autoTaggingGap, false);
+  assert.doesNotMatch(settingsLine(tagged, off), /0 Google Ads|gap\./);
+  const one = screen('url,channel\nhttps://a.com/?gclid=x,Google Ads\nhttps://b.com/?utm_source=google&utm_medium=cpc,Google Ads', off, L);
+  assert.equal(one.settings.autoTaggingGap, true);
+  assert.match(settingsLine(one, off), /Settings: 1 gap\. auto-tagging is off while 1 Google Ads link carries no UTMs\./);
+  const two = screen('url,channel\nhttps://a.com/,Google Ads\nhttps://b.com/?gclid=y,Google Ads', off, L);
+  assert.match(settingsLine(two, off), /while 2 Google Ads links carry no UTMs\./);
+});
+
+test('P5 (amended 2026-12-12): spend cells that are not plain dollar amounts are listed, never counted as $0', () => {
+  const p = 'url,spend\nhttps://a.com/,\u20ac500\nhttps://b.com/,"1.234,50"\nhttps://c.com/,(100)\nhttps://d.com/,"$1,500.00"\nhttps://e.com/,250\nhttps://f.com/,\nnot-a-url,\u00a3700';
+  const r = screen(p, {}, L);
+  assert.deepEqual(r.unreadSpend, [2, 3, 4], 'blank spend is not unread; a rejected row is listed once, as rejected');
+  assert.deepEqual(r.rows.map((x) => x.spend), [null, null, null, 1500, 250, null]);
+  assert.deepEqual(r.rejected.map((x) => x.line), [8]);
+  assert.deepEqual(screen('url\nhttps://a.com/', {}, L).unreadSpend, []);
+});

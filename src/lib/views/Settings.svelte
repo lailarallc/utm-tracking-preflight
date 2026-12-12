@@ -6,6 +6,7 @@
 	const s = $derived(result.settings);
 	const gaps = $derived(settingsGaps(result));
 	const gAds = $derived(result.rows.filter((r) => r.googleAds).length);
+	const gBare = $derived(result.rows.filter((r) => r.googleAds && !r.source && !r.medium).length);
 	const list = (a) => (a.length ? a.join(', ') : 'none given');
 </script>
 
@@ -58,8 +59,10 @@
 					Google Ads links need no UTMs; GA4 reads the gclid. {num(gAds)} Google Ads {gAds === 1 ? 'link' : 'links'} in this paste.
 				{:else if answers.autoTagging === 'off'}
 					{s.autoTaggingGap
-						? `Gap: Google Ads links without UTMs will arrive without their campaign. ${num(gAds)} Google Ads ${gAds === 1 ? 'link' : 'links'} in this paste.`
-						: 'No Google Ads links in this paste, so there is no gap.'}
+						? `Gap: Google Ads links without UTMs will arrive without their campaign. ${num(gBare)} of ${num(gAds)} Google Ads ${gAds === 1 ? 'link' : 'links'} in this paste ${gBare === 1 ? 'carries' : 'carry'} no UTMs.`
+						: gAds
+							? 'Every Google Ads link in this paste carries UTMs, so there is no gap.'
+							: 'No Google Ads links in this paste, so there is no gap.'}
 				{:else if answers.autoTagging === 'not sure'}
 					Unconfirmed. Google Ads links without UTMs are marked "confirm auto-tagging".
 				{:else}

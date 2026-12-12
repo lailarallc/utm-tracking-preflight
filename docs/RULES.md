@@ -28,6 +28,8 @@ Lists are read from `vendor/` (hashed). The engine takes them as arguments.
 - A value is trimmed of leading and trailing whitespace for every check.
 - If a parameter appears more than once, the first value is used.
 
+**P5. Spend cells** (added 2026-12-12, see Amendments). A spend cell is read only as a plain dollar amount: digits with an optional leading `-` or `$`, optional `,` thousands groups and an optional decimal part (`1500`, `1,500.00`, `$1,500`). A blank cell is no spend. Any other non-blank cell on a screened row is unread: its spend is not counted, and the row is listed by line number. This covers other currency symbols, parentheses and `1.234,50`. Unread spend is never counted as $0 without being listed.
+
 **P5. Channel label.** A label normalised to one of these groups marks the row's platform:
 - `google ads`, `google`, `adwords`, `search`, `shopping`, `pmax`, `youtube ads` → **Google Ads**
 - `meta`, `facebook`, `instagram`, `fb`, `ig` → **Meta**
@@ -108,7 +110,7 @@ The four bucket counts sum to M, the number of screened rows. Weighted counts, w
 **S5. Gateway not excluded** (A5, A7). For each payment domain the user selected or typed, a gap exists unless some referral exclusion line `e` (trimmed, lowercased, with any scheme or path removed) is a substring of the gateway domain. This is the "contains" reading.
 - Disclosure on the page: "GA4 offers several match types; this check assumes contains."
 
-**SA. Auto-tagging.** "off" with any Google Ads row present is a gap, and those rows are already C1. "not sure" is a note, not a gap.
+**SA. Auto-tagging.** ~~"off" with any Google Ads row present is a gap, and those rows are already C1.~~ "off" is a gap only when at least one Google Ads row has no `utm_source` and no `utm_medium`; those rows are already C1 (amended 2026-12-12). "not sure" is a note, not a gap.
 
 A blank form skips S5 and SA. The settings view says the checks were skipped, never "0 gaps".
 
@@ -176,6 +178,13 @@ So S5 expects exactly one gap, paypal.com.
 
 New section, no change to any class, bucket or settings rule above. It fixes the words the page builds from engine output, so the verdict text is pre-registered like the counts.
 
+### 2026-12-12 (owner ruling, after launch): SA narrowed; P5 and V7 added
+
+Found by /ce:code-review on 2026-12-12. Neither change moves a class, a bucket or the readiness gate: Quellwood and the fixture give the same counts before and after.
+
+- **SA.** The old text made "off" plus any Google Ads row a gap, and said those rows "are already C1", which is true only of rows with no UTMs. When every Google Ads link carried UTMs, the page counted 1 gap and printed "auto-tagging is off while 0 Google Ads links carry no UTMs". Now the gap counts only Google Ads rows with no UTMs, and the V4 sentence takes the singular for one link.
+- **P5 and V7.** Spend cells were read by stripping `$`, commas and spaces. `€500`, `(100)` and `£700` became no spend and were summed as $0 without notice. `1.234,50` was read as 1.2345. Now only plain dollar amounts are read. Other non-blank cells are listed by line number, the same way rejected rows are (P3).
+
 ## 7. Verdict, fix and hook copy
 
 All copy is built from engine output only. Numbers use en-US grouping (`1,234`); spend uses `$` and whole dollars.
@@ -185,10 +194,11 @@ All copy is built from engine output only. Numbers use en-US grouping (`1,234`);
 **V3. Breakdown** (always four items, in this order, summing to M): `Untraceable {U}`, `Check before launch {K}`, `Fragmented reporting {F}`, `Clean {C}`.
 **V4. Settings line.**
 - Blank form: `Settings not checked: the form is blank, so payment-domain exclusions and auto-tagging were skipped.`
-- Otherwise, gaps are listed: one per gateway not excluded, `{domain} is not in your referral exclusions`, and when SA is a gap, `auto-tagging is off while {n} Google Ads links carry no UTMs`. The line reads `Settings: {g} gap(s). {gap}. {gap}.` or `Settings: no gaps found in the answers given.`
+- Otherwise, gaps are listed: one per gateway not excluded, `{domain} is not in your referral exclusions`, and when SA is a gap, `auto-tagging is off while {n} Google Ads links carry no UTMs` (amended 2026-12-12: n counts Google Ads rows with no UTMs, so n is at least 1; with n = 1 it reads `1 Google Ads link carries no UTMs`). The line reads `Settings: {g} gap(s). {gap}. {gap}.` or `Settings: no gaps found in the answers given.`
 - No gateways given (form not blank): append `No payment domains given, so class 5 was not checked.`
 - Auto-tagging "not sure": append `Auto-tagging unconfirmed: Google Ads links without UTMs are marked to check.`
 **V5. Empty states.** No paste: no verdict. All rows rejected: `No rows could be screened.` A table with no URL column shows the P2 error and no verdict.
+**V7. Unread spend** (added 2026-12-12, P5). Beside the rejected-rows notice: `Spend not read and not counted: line(s) {lines}. Each is not a plain dollar amount such as 1500 or 1,500.00.`
 **V6. Hook** (R22): `This found {N} of {M} links that need a fix or a check before launch.` N = M − Clean. Followed by `Campaign Math shows what tracking defects cost once a quarter runs.` and the intake link `https://lailarallc.com/contact` with the text `Ask about a tracking review`. No price.
 
 **Fix per row.** The row's fix is the fix for its first tag in this order: C1, C3, C2B, C7, CA, CU, CD, CK, C2A.
