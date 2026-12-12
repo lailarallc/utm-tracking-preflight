@@ -82,6 +82,19 @@ Each entry:
 - **Scope:** RULES.md, vendor/, the engine.
 - **Do not:** add an alias, placeholder or shortener after seeing engine output on Quellwood without a RULES.md Amendment.
 
+### 2026-12-11 — Build forks during U5–U7 (doctrine-derived; for Max's review)
+- **Verdict copy pre-registered.** RULES.md section 7 (verdict, settings, fix and hook strings) and tests/expectations/copy.json were committed (0da3f3b) before copy.js existed. This is logged under Amendments as an addition; no class or bucket rule changed.
+- **Verdict wording:** "untraceable as written: they will report as Unassigned, (not set) or without their campaign". This replaces the brief's "Direct": a bare link clicked in Meta can arrive as facebook.com / referral, which is Organic Social, so the sentence claims only what the rules show.
+- **Hook N** counts check-bucket rows, so the sentence reads "links that need a fix or a check", not the brief's "problems found".
+- **No medium remap table** was pre-registered, so off-spec-medium rows get no corrected URL. Corrected URLs cover case, alias and parameter-name fixes only.
+- **SvelteKit 2.x kept** (fleet version, ^2.70), not 3.x. npm audit lists 3 advisories (kit ≤3.1, cookie). All concern server features: form actions, remote functions, cookies and prerender cache headers. This page has no server, and these are build-time devDependencies. Moving the fleet to kit 3 is a separate follow-up.
+- **CSP split.** The meta CSP (SvelteKit hash mode) carries script-src with the boot-script hash. static/_headers carries only the no-egress directives plus frame-ancestors. A header default-src blocked the boot script, which the browser test caught. style-src-attr allows only SvelteKit's route-announcer style, by hash.
+- **playwright-core 1.60.0, exact.** This is the fleet's version (data-standards-cheat-sheet), and its Chromium 1223 is already installed. It is test-only and not shipped. The alternatives were Puppeteer (not in the fleet) and no browser test, which would leave R16 unproven.
+- **Link table renders in 150-row chunks** after the verdict paints. A single 5,000-row table layout blocked input for about 4.5s. Every row is rendered; nothing is paginated. The 1s bound in the test is unchanged.
+- **Intake link:** https://lailarallc.com/contact, as on Payout Math, with no price. **Load example** is the 20-row pre-registered fixture.
+- **No deploy job** even though the name is ruled. Publishing to trackingpreflight.lailarallc.com is an owner step; CI runs verify and build only.
+- **Do not:** add default-src or script-src to static/_headers; it blocks the hashed boot script. Do not loosen the 5,000-row bound to make CI green. Report the timing instead.
+
 ### 2026-12-11 — Brief defaults kept
 - **Spend column:** optional.
 - **Gateway list:** Analyzify's 17 entries, pinned. Square and Authorize.net are left off as unsourced.
