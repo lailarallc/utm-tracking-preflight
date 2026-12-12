@@ -1,6 +1,6 @@
 name: Deploy
 
-# Preview deploy only (owner, 2026-12-12): Cloudflare Pages at trackingpreflight.pages.dev,
+# Preview deploy only (owner, 2026-12-12): Cloudflare Pages at utmcheck.pages.dev (renamed from trackingpreflight, owner 2026-12-12),
 # served noindex, nofollow (meta tag and X-Robots-Tag). The custom domain is NOT attached:
 # Payout Math's domain job is deliberately left out until the owner approves the launch.
 # Cloudflare Git integration stays OFF; this main-only workflow is the only deploy path.
@@ -59,7 +59,7 @@ jobs:
           name: site
           path: build
 
-  # The project name is set to `trackingpreflight` explicitly, not taken from the repo name, so
+  # The project name is set to `utmcheck` explicitly, not taken from the repo name, so
   # the repo name never appears on the *.pages.dev URL. Deploys only from main, never from a PR.
   # secrets: inherit passes the org-level CLOUDFLARE_* secrets through.
   deploy:
@@ -68,6 +68,6 @@ jobs:
     needs: [build]
     uses: lailarallc/reusable-workflows/.github/workflows/pages-deploy.yml@v1
     with:
-      project_name: trackingpreflight
+      project_name: utmcheck
       artifact_name: site
     secrets: inherit

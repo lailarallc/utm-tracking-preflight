@@ -18,7 +18,7 @@
 		<textarea
 			id="paste"
 			bind:value={paste}
-			rows="10"
+			rows="8"
 			autocomplete="off"
 			spellcheck="false"
 			aria-describedby="paste-help"
@@ -77,10 +77,24 @@
 	.inputs {
 		display: grid;
 		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		/* Row 1 holds the paste box at its own height; row 2 takes the rest of the questions column. */
+		grid-template-rows: auto 1fr;
 		gap: var(--ll-space-lg) var(--ll-space-xl);
 	}
+	/* Desktop: the buttons sit under the paste box, so Screen links and Load example are above the fold
+	   at 1440 (Max audit, 2026-12-12); the questions column runs down the right beside both. */
+	.paste {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.questions {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+	}
 	.actions {
-		grid-column: 1 / -1;
+		grid-column: 1;
+		grid-row: 2;
+		align-self: start;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -127,7 +141,7 @@
 		box-sizing: border-box;
 	}
 	.paste textarea {
-		min-height: 560px;
+		min-height: 260px;
 		font-size: 14px;
 	}
 	.questions textarea {
@@ -222,6 +236,14 @@
 	@media (max-width: 640px) {
 		.inputs {
 			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+		}
+		/* One column: back to source order (paste, questions, buttons). */
+		.paste,
+		.questions,
+		.actions {
+			grid-column: auto;
+			grid-row: auto;
 		}
 		.paste textarea {
 			min-height: 200px;

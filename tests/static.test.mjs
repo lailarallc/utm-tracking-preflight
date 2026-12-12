@@ -36,3 +36,12 @@ test('page copy has no price, kit, sale or hands-on claim (R18)', () => {
 test('corrected URLs and pasted URLs are never rendered as links', () => {
 	assert.deepEqual(hits(/href=\{r\.(url|corrected)\}|href=\{row\./), []);
 });
+test('page title is "UTM Check | Lailara LLC" (Max audit, 2026-12-12)', () => {
+	assert.match(src['src/app.html'], /<title>UTM Check \| Lailara LLC<\/title>/);
+});
+test('visitor-facing copy has no em or en dash (title included)', () => {
+	// Comments are stripped first: only text a visitor can read is held to the fleet's no-dash rule.
+	const strip = (t) => t.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+	const copy = files.filter((f) => f.endsWith('.svelte') || f.endsWith('copy.js') || f.endsWith('.html'));
+	assert.deepEqual(copy.filter((f) => /[–—]/.test(strip(src[f]))), []);
+});
