@@ -1,5 +1,7 @@
 # UTM Check
 
+**Live:** https://utmcheck.lailarallc.com
+
 Campaign links ship with tagging defects that GA4 cannot repair afterwards. A missing medium, an off-spec medium such as `social_ad`, a placeholder source or a stray capital letter sends sessions to Unassigned or (not set), or splits one campaign across several report rows. UTM Check screens the link list before launch. Paste the URLs and, optionally, answer four questions about the GA4 property. The page counts how many links are untraceable as written and gives the fix for each. It runs in the browser, and nothing pasted leaves the page.
 
 ## What it does

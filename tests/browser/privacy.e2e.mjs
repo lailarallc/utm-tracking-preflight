@@ -226,10 +226,13 @@ for (const [name, viewport] of [
 	});
 }
 
-// Preview only (owner, 2026-12-12). Remove together with the meta tag and header when the domain is attached.
-test('the preview build is noindex, nofollow in both the page and the headers', () => {
-	assert.match(fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
-	assert.match(fs.readFileSync(path.join(BUILD, '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
+// Launched at utmcheck.lailarallc.com (owner, 2026-12-12): the page is indexable, so neither the page
+// nor the headers may carry a robots block, and the canonical is the custom domain.
+test('the launch build is indexable: no robots meta, no X-Robots-Tag, canonical on the domain', () => {
+	const html = fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8');
+	assert.doesNotMatch(html, /<meta name="robots"/i);
+	assert.doesNotMatch(fs.readFileSync(path.join(BUILD, '_headers'), 'utf8'), /X-Robots-Tag/i);
+	assert.match(html, /<link rel="canonical" href="https:\/\/utmcheck\.lailarallc\.com\/"/);
 });
 
 test('a 5,000-row paste never blocks input for a second, and every row reaches the table', async () => {
