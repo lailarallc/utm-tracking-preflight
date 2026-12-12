@@ -33,6 +33,15 @@ export function parseDelimited(text, delim) {
   return out;
 }
 
+// RULES P5: a spend cell is read only as a plain dollar amount (1500, 1,500.00, $1,500, -20).
+// Anything else (other currencies, parentheses, 1.234,50) is unread and listed, never counted as $0.
+const DOLLARS = /^-?\$?-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/;
+function toSpend(v) {
+  const s = String(v ?? '').replace(/\s/g, '');
+  if (s === '' || !DOLLARS.test(s)) return null;
+  return Number(s.replace(/[$,]/g, ''));
+}
+
 function toNumber(v) {
   if (v == null) return null;
   const s = String(v).trim().replace(/[$,\s]/g, '');
@@ -54,8 +63,8 @@ export function parsePaste(text) {
   const src = String(text ?? '').replace(/\r\n?/g, '\n');
   const lines = src.split('\n');
   const first = lines.find((l) => l.trim() !== '');
-  const rows = [], rejected = [];
-  if (first === undefined) return { columns: {}, rows, rejected };
+  const rows = [], rejected = [], unreadSpend = [];
+  if (first === undefined) return { columns: {}, rows, rejected, unreadSpend };
 
   const accept = (line, url, extra) => {
     if (isScreenableUrl(url)) rows.push({ line, url, ...extra });
@@ -64,7 +73,7 @@ export function parsePaste(text) {
 
   if (!first.includes(',') && !first.includes('\t')) {
     lines.forEach((l, i) => { const t = l.trim(); if (t) accept(i + 1, t, { channel: '', spend: null, weight: null }); });
-    return { columns: { url: null }, rows, rejected };
+    return { columns: { url: null }, rows, rejected, unreadSpend };
   }
 
   const delim = (first.match(/,/g) || []).length > (first.match(/\t/g) || []).length ? ',' : '\t';
@@ -72,18 +81,22 @@ export function parsePaste(text) {
   const head = recs[0].cells.map((c) => c.trim().toLowerCase());
   const pick = (names) => { const i = head.findIndex((h) => names.includes(h)); return i < 0 ? null : i; };
   const idx = Object.fromEntries(Object.entries(HEADERS).map(([k, v]) => [k, pick(v)]));
-  if (idx.url === null) return { error: 'No URL column found. Name one column url, link or landing page.', columns: {}, rows: [], rejected: [] };
+  if (idx.url === null) return { error: 'No URL column found. Name one column url, link or landing page.', columns: {}, rows: [], rejected: [], unreadSpend: [] };
   const columns = Object.fromEntries(Object.entries(idx).map(([k, i]) => [k, i === null ? null : recs[0].cells[i].trim()]));
 
   for (const r of recs.slice(1)) {
     const cell = (i) => (i === null ? '' : (r.cells[i] ?? ''));
-    accept(r.line, cell(idx.url).trim(), {
+    const url = cell(idx.url).trim();
+    const rawSpend = idx.spend === null ? '' : cell(idx.spend).trim();
+    const spend = idx.spend === null ? null : toSpend(rawSpend);
+    if (rawSpend !== '' && spend === null && isScreenableUrl(url)) unreadSpend.push(r.line);
+    accept(r.line, url, {
       channel: cell(idx.channel).trim(),
-      spend: idx.spend === null ? null : toNumber(cell(idx.spend)),
+      spend,
       weight: idx.weight === null ? null : toNumber(cell(idx.weight)),
     });
   }
-  return { columns, rows, rejected };
+  return { columns, rows, rejected, unreadSpend };
 }
 
 // RULES P4: query before '#', names case-insensitive, values decoded and trimmed, first value wins.

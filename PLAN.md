@@ -45,8 +45,8 @@ Gated order: no rule before U1, no engine before U2's commit, no UI before U4 pa
 The review fixed two findings: V2's total is now the sum of the whole-dollar bucket figures shown, and a paste that is only a header now gives no verdict (V5). The rest are logged here and not fixed.
 
 **For owner ruling** (each would change frozen RULES or §7 copy):
-- [ ] SA gap with UTM-tagged Google Ads rows. "off" plus any Google Ads row counts as a gap (RULES SA), but the gap sentence counts only bare rows. So a paste where every Google Ads link has UTMs prints "auto-tagging is off while 0 Google Ads links carry no UTMs" and counts 1 gap. SA's own words ("those rows are already C1") assume the rows are bare, so the rule contradicts itself here. Recommended: the gap fires only when a bare Google Ads row exists.
-- [ ] Spend that does not parse becomes $0 with no warning. €500, £700, (100) and 1.234,50 all fail toNumber or misparse. Recommended: count the spend cells that did not parse and say so, the way rejected rows are reported.
+- [x] (ruled and fixed 2026-12-12) SA gap with UTM-tagged Google Ads rows. "off" plus any Google Ads row counts as a gap (RULES SA), but the gap sentence counts only bare rows. So a paste where every Google Ads link has UTMs prints "auto-tagging is off while 0 Google Ads links carry no UTMs" and counts 1 gap. SA's own words ("those rows are already C1") assume the rows are bare, so the rule contradicts itself here. Recommended: the gap fires only when a bare Google Ads row exists.
+- [x] (ruled and fixed 2026-12-12) Spend that does not parse becomes $0 with no warning. €500, £700, (100) and 1.234,50 all fail toNumber or misparse. Recommended: count the spend cells that did not parse and say so, the way rejected rows are reported.
 
 **Engineering, no ruling needed:**
 - [ ] rules.js: `channelReached` (line 99) is computed and never read. Remove it.

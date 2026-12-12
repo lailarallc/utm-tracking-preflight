@@ -125,6 +125,12 @@
 					{result.rejected.map((r) => r.line).join(', ')}. Each is not an absolute http or https URL.
 				</p>
 			{/if}
+			{#if result.unreadSpend.length}
+				<p class="alert warn">
+					Spend not read and not counted: {result.unreadSpend.length === 1 ? 'line' : 'lines'}
+					{result.unreadSpend.join(', ')}. Each is not a plain dollar amount such as 1500 or 1,500.00.
+				</p>
+			{/if}
 			{#if result.columns.url}
 				<p class="cols">
 					Read the URL from column “{result.columns.url}”{#if result.columns.spend}, spend from “{result.columns.spend}”{/if}{#if result.columns.channel},

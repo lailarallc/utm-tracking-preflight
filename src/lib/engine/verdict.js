@@ -23,13 +23,13 @@ function settings(answers, rows) {
   return {
     skipped: false,
     gatewayGaps: gateways.filter((g) => !ex.some((e) => g.includes(e))),
-    autoTaggingGap: answers.autoTagging ? answers.autoTagging === 'off' && rows.some((r) => r.googleAds) : null,
+    autoTaggingGap: answers.autoTagging ? answers.autoTagging === 'off' && rows.some((r) => r.googleAds && !r.source && !r.medium) : null,
   };
 }
 
 export function screen(text, answers, lists) {
   const parsed = parsePaste(text);
-  if (parsed.error) return { error: parsed.error, columns: {}, rows: [], rejected: [], clusters: [], summary: { rows: zero() }, settings: settings(answers, []) };
+  if (parsed.error) return { error: parsed.error, columns: {}, rows: [], rejected: [], clusters: [], unreadSpend: [], summary: { rows: zero() }, settings: settings(answers, []) };
   const tagged = parsed.rows.map((r) => tagRow(r, answers, lists));
   const clusters = applyClusters(tagged, lists);
   const rows = tagged.map((r) => {
@@ -44,5 +44,5 @@ export function screen(text, answers, lists) {
     if (summary.spend) summary.spend[r.bucket] += r.spend ?? 0;
     if (summary.weight) summary.weight[r.bucket] += r.weight ?? 0;
   }
-  return { columns: parsed.columns, rows, rejected: parsed.rejected, clusters, summary, settings: settings(answers, rows) };
+  return { columns: parsed.columns, rows, rejected: parsed.rejected, unreadSpend: parsed.unreadSpend, clusters, summary, settings: settings(answers, rows) };
 }
