@@ -97,7 +97,6 @@
 			Paste the campaign links you are about to launch. UTM Check reads the UTM tags the way GA4 will, tells you which links will land
 			in Unassigned or Direct, and names the one fix for each. Nothing you paste leaves this page.
 		</p>
-		<p class="privacy">Nothing you paste leaves this page. The screen runs in your browser and the page sends no data anywhere.</p>
 	</header>
 
 	<section class="block" aria-label="Links and settings to screen">
@@ -200,11 +199,6 @@
 		line-height: 1.6;
 		color: var(--ll-london-20);
 		margin: 0 0 var(--ll-space-sm);
-	}
-	.privacy {
-		font-size: 15px;
-		color: var(--ll-london-35);
-		margin: 0;
 	}
 	.block {
 		border-top: 1px solid var(--ll-london-85);

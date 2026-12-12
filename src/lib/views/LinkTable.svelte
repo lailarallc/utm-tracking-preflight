@@ -71,42 +71,45 @@
 <!-- A scrolling region must take focus so keyboard users can scroll it. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div class="scroll" role="region" aria-label="Screened links" tabindex="0">
-	<table>
+	<!-- Explicit roles: the phone layout sets display: block, which strips implicit table roles in some browsers. -->
+	<table role="table">
 		<!-- Fixed widths: auto table layout over thousands of rows costs seconds of layout. -->
 		<colgroup>
 			<col class="c-line" /><col class="c-url" /><col class="c-src" /><col class="c-src" /><col class="c-camp" /><col class="c-res" /><col class="c-tag" /><col class="c-fix" />
 		</colgroup>
-		<thead>
-			<tr>
-				<th class="num" aria-sort={ariaSort('line')}><button type="button" onclick={() => sortBy('line')}>Line</button></th>
-				<th>URL</th>
-				<th>Source</th>
-				<th>Medium</th>
-				<th>Campaign</th>
-				<th aria-sort={ariaSort('result')}><button type="button" onclick={() => sortBy('result')}>Result</button></th>
-				<th aria-sort={ariaSort('tags')}><button type="button" onclick={() => sortBy('tags')}>Class</button></th>
-				<th>Fix</th>
+		<thead role="rowgroup">
+			<tr role="row">
+				<th role="columnheader" class="num" aria-sort={ariaSort('line')}><button type="button" onclick={() => sortBy('line')}>Line</button></th>
+				<th role="columnheader">URL</th>
+				<th role="columnheader">Source</th>
+				<th role="columnheader">Medium</th>
+				<th role="columnheader">Campaign</th>
+				<th role="columnheader" aria-sort={ariaSort('result')}><button type="button" onclick={() => sortBy('result')}>Result</button></th>
+				<th role="columnheader" aria-sort={ariaSort('tags')}><button type="button" onclick={() => sortBy('tags')}>Class</button></th>
+				<th role="columnheader">Fix</th>
 			</tr>
 		</thead>
-		<tbody>
+		<tbody role="rowgroup">
 			{#each visible as r (r.line)}
-				<tr>
-					<td class="num">{r.line}</td>
-					<td class="url">{r.url}</td>
-					<td>{r.source}</td>
-					<td>{r.medium}</td>
-					<td>{r.campaign}</td>
-					<td><span class="bucket {r.bucket}">{BUCKET_LABEL[r.bucket]}</span></td>
-					<td>
-						{#each r.tags as t (t)}<span class="tag" title={t}>{TAG_LABEL[t]}</span>{/each}
+				<tr role="row">
+					<td role="cell" class="num" data-label="Line">{r.line}</td>
+					<td role="cell" class="url">{r.url}</td>
+					<td role="cell" data-label="Source" class:empty={!r.source}>{r.source}</td>
+					<td role="cell" data-label="Medium" class:empty={!r.medium}>{r.medium}</td>
+					<td role="cell" data-label="Campaign" class:empty={!r.campaign}>{r.campaign}</td>
+					<td role="cell" data-label="Result"><span class="bucket {r.bucket}">{BUCKET_LABEL[r.bucket]}</span></td>
+					<td role="cell" data-label="Class" class:empty={!r.tags.length}>
+						<div class="val">{#each r.tags as t (t)}<span class="tag" title={t}>{TAG_LABEL[t]}</span>{/each}</div>
 					</td>
-					<td class="fix">
-						{#if r.fix}
-							<span>{r.fix}</span>
-							<button type="button" class="copy" aria-label="Copy the fix for line {r.line}" onclick={(e) => copyFix(r.fix, e)}>Copy</button>
-						{:else}
-							<span class="none">None needed</span>
-						{/if}
+					<td role="cell" class="fix" data-label="Fix">
+						<div class="val">
+							{#if r.fix}
+								<span>{r.fix}</span>
+								<button type="button" class="copy" aria-label="Copy the fix for line {r.line}" onclick={(e) => copyFix(r.fix, e)}>Copy</button>
+							{:else}
+								<span class="none">None needed</span>
+							{/if}
+						</div>
 					</td>
 				</tr>
 			{/each}
@@ -287,5 +290,84 @@
 	button.copy:focus-visible {
 		outline: 2px solid var(--ll-london-5);
 		outline-offset: 2px;
+	}
+	/* Phones (design system, Tables -> Mobile): each row is a labeled block; nothing scrolls sideways
+	   and the table has no fixed min-width. The URL names the row, so it is the unlabeled first line. */
+	@media (max-width: 640px) {
+		.scroll {
+			max-height: none;
+			overflow: visible;
+			border: 0;
+		}
+		table,
+		tbody,
+		tr,
+		td {
+			display: block;
+			width: 100%;
+			box-sizing: border-box;
+		}
+		table {
+			min-width: 0;
+			table-layout: auto;
+		}
+		colgroup {
+			display: none;
+		}
+		thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		tr {
+			display: flex;
+			flex-direction: column;
+			padding: 8px 0;
+			border-bottom: 1px solid var(--ll-london-90);
+		}
+		tbody tr:nth-child(odd) td,
+		tbody tr:nth-child(even) td {
+			background: transparent;
+		}
+		td {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: var(--ll-space-base);
+			padding: 4px 0;
+			border: 0;
+			overflow-wrap: anywhere;
+		}
+		td[data-label]::before {
+			content: attr(data-label);
+			flex: none;
+			font-family: var(--ll-sans);
+			font-size: 13px;
+			font-weight: 600;
+			color: var(--ll-london-35);
+			text-align: left;
+		}
+		td.empty {
+			display: none;
+		}
+		.num {
+			text-align: right;
+		}
+		.url {
+			order: -1;
+			display: block;
+			font-size: 13px;
+			color: var(--ll-london-5);
+		}
+		.val {
+			text-align: right;
+			min-width: 0;
+		}
+		.fix .val span {
+			text-align: right;
+		}
 	}
 </style>

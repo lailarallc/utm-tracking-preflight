@@ -68,6 +68,13 @@ Each entry:
 - **Why:** $2,240.27 of Campaign Math's $5,064 untraced spend is class 6 bot traffic, per its hygiene ledger. U1 records the full composition.
 - **Scope:** page copy and case study.
 
+### 2026-12-12 — Links table stacks on phones; one privacy line (owner)
+- **Links table:** at 640px and below each row is a labeled block, per the design system's Tables → Mobile rule. The URL is the unlabeled first line. Empty cells are hidden, the header is visually hidden, and explicit table roles are set. There is no scroll box and no min-width. Desktop is unchanged, and the 1440 column and row geometry matches the previous build exactly.
+- **Test:** the 375 design gate now fails if any element on any view scrolls sideways. It fails on the old table and passes on the new one.
+- **Privacy line:** the standalone "Nothing you paste leaves this page." line under the intro is removed, because Max's intro sentence already says it. No test pinned it.
+- **"Check before launch"** stays as frozen (owner).
+- **Known, not changed:** on phones the sort buttons sit in the hidden header, so the table can't be sorted there. At 1440 the Links box (1135px) is narrower than its 1181px table, so it scrolls 46px sideways. That was already true and was left as is under "desktop unchanged".
+
 ### 2026-12-12 — Name: UTM Check; Max audit fixes (owner)
 - **Name:** UTM Check, domain utmcheck.lailarallc.com (not attached yet). It screened clean (docs/name-screen.md). This supersedes the 2026-12-11 "Tracking Preflight" ruling. The repo name stays utm-tracking-preflight.
 - **Preview project:** the Cloudflare Pages project_name is now `utmcheck`. A Pages project cannot be renamed, so the deploy job creates a new project. The old `trackingpreflight` project stays until the owner removes it.
