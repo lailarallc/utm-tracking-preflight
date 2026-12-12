@@ -20,7 +20,8 @@ export function verdictSentence(r) {
 // V2
 export function spendLine(r) {
   if (!r.summary.spend || !counts(r).untraceable) return '';
-  const total = Object.values(r.summary.spend).reduce((a, b) => a + b, 0);
+  // Sum the whole-dollar figures the bucket list shows, so the total equals what the reader can add up.
+  const total = Object.values(r.summary.spend).reduce((a, b) => a + Math.round(b), 0);
   return `They carry ${usd(r.summary.spend.untraceable)} of ${usd(total)} planned spend.`;
 }
 

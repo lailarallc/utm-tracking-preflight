@@ -51,6 +51,12 @@
 		used = engineAnswers(answers);
 		result = screen(paste, used, lists);
 		status = '';
+		// V5: a header with no data rows is no paste, so no verdict.
+		if (!result.error && !result.rows.length && !result.rejected.length) {
+			result = null;
+			announce('Paste at least one link to screen.');
+			return;
+		}
 		announce(result.error ? result.error : `Screened ${result.rows.length} links.`);
 		tab = 'links';
 		// Take the reader (and screen-reader focus) to the result, which sits below the form.
