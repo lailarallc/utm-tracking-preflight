@@ -43,7 +43,7 @@
 		margin: 0 0 var(--ll-space-md);
 	}
 	.eyebrow {
-		scroll-margin-top: 80px;
+		scroll-margin-top: 112px;
 	}
 	.eyebrow:focus {
 		outline: none;
