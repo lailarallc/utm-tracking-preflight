@@ -10,6 +10,8 @@
 
 <section class="verdict" aria-labelledby="verdict-title">
 	<h2 id="verdict-title" class="eyebrow" tabindex="-1">Verdict</h2>
+	<!-- Max's framing sentence. It carries no numbers: every figure below comes from engine/copy.js (RULES section 7). -->
+	<p class="lead">[MAX: verdict sentence. What the number below means for the person about to launch; no figures.]</p>
 	{#if m}
 		<p class="headline">
 			<span class="ll-headline-number">{num(result.summary.rows.untraceable)}</span>
@@ -36,6 +38,9 @@
 <style>
 	.verdict {
 		max-width: var(--ll-content-measure);
+	}
+	.lead {
+		margin: 0 0 var(--ll-space-md);
 	}
 	.eyebrow {
 		scroll-margin-top: 80px;

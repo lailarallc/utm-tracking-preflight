@@ -93,10 +93,9 @@
 	<header class="intro">
 		<p class="eyebrow">Campaign and web analytics</p>
 		<h1 class="title">Tracking Preflight</h1>
-		<p class="lede">
-			Paste the campaign links you are about to ship. The screen counts how many will report in GA4 as Unassigned, (not set)
-			or without their campaign, and gives the fix for each.
-		</p>
+		<!-- Draft lede, replaced by Max's sentence: "Paste the campaign links you are about to ship. The screen counts how many
+		     will report in GA4 as Unassigned, (not set) or without their campaign, and gives the fix for each." -->
+		<p class="lede">[MAX: intro sentence. What the page does and who it is for, in one or two sentences.]</p>
 		<p class="privacy">Nothing you paste leaves this page. The screen runs in your browser and the page sends no data anywhere.</p>
 	</header>
 

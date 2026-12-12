@@ -214,6 +214,12 @@ for (const [name, viewport] of [
 	});
 }
 
+// Preview only (owner, 2026-12-12). Remove together with the meta tag and header when the domain is attached.
+test('the preview build is noindex, nofollow in both the page and the headers', () => {
+	assert.match(fs.readFileSync(path.join(BUILD, 'index.html'), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
+	assert.match(fs.readFileSync(path.join(BUILD, '_headers'), 'utf8'), /X-Robots-Tag: noindex, nofollow/);
+});
+
 test('a 5,000-row paste never blocks input for a second, and every row reaches the table', async () => {
 	const N = 5000;
 	const rows = ['url,channel,spend'];
