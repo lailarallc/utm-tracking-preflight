@@ -81,5 +81,5 @@ The review fixed two findings: V2's total is now the sum of the whole-dollar buc
 - **Trigger:** user-initiated (owner, before /publish)
 - **What was reviewed:** workflow files, README, .gitignore, tracked files, dependencies (npm audit, npm outdated), tests (npm test 95 pass / 1 env-gated skip; test:browser 8/8). Deep reviews: /ce:code-review with correctness, security and testing+maintainability reviewers. The correctness reviewer covered the spend math, so no separate data reviewer was run.
 - **What was fixed:** the V2 spend total now sums the shown bucket figures; a header-only paste gives no verdict (both in PR #7); the CLAUDE.md stack section no longer says "Proposed".
-- **Deferred:** the "Code review follow-ups" above (two for an owner ruling). Major upgrades are available (@sveltejs/kit 3, adapter-static 4, playwright-core 1.66). There are no known vulnerabilities (npm audit 0), so the upgrades wait for their own branch.
+- **Deferred:** the "Code review follow-ups" above (two for an owner ruling). Major upgrades are available (@sveltejs/kit 3, adapter-static 4, playwright-core 1.66). There are no known vulnerabilities (npm audit 0), so the upgrades wait. SvelteKit 3 is deferred fleet-wide, not per repo (owner, 2026-12-14): no upgrade branch here.
 - **Next review:** 2027-01-09
