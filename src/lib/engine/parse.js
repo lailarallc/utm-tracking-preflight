@@ -99,6 +99,15 @@ export function parsePaste(text) {
   return { columns, rows, rejected, unreadSpend };
 }
 
+// Form-decode one query component. A malformed escape is kept as written, not dropped.
+export const dec = (s) => { const t = s.replace(/\+/g, ' '); try { return decodeURIComponent(t); } catch { return t; } };
+
+// A domain answer or exclusion, reduced to a bare lowercase host.
+export const normDomain = (d) => String(d ?? '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/[/?#].*$/, '');
+
+// C1 case (c): UTMs written only after the '#', where GA4 does not read them. Shared by the tag and its fix text.
+export const utmOnlyInFragment = (p) => ![...p.values.keys()].some((k) => k.startsWith('utm_')) && /(^|[&?])utm_[a-z_]+=/i.test(p.fragment);
+
 // RULES P4: query before '#', names case-insensitive, values decoded and trimmed, first value wins.
 export function readParams(url) {
   const hash = url.indexOf('#');
@@ -106,7 +115,6 @@ export function readParams(url) {
   const fragment = hash < 0 ? '' : url.slice(hash + 1);
   const q = beforeHash.indexOf('?');
   const query = q < 0 ? '' : beforeHash.slice(q + 1);
-  const dec = (s) => { const t = s.replace(/\+/g, ' '); try { return decodeURIComponent(t); } catch { return t; } };
   const values = new Map(), counts = new Map(), rawNames = [];
   for (const part of query.split('&')) {
     if (!part) continue;

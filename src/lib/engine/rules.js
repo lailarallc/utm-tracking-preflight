@@ -1,5 +1,5 @@
 // docs/RULES.md sections 1.P5 and 2: per-row tags and cross-paste 2a clusters.
-import { readParams } from './parse.js';
+import { readParams, normDomain, utmOnlyInFragment } from './parse.js';
 
 // vendor/google/channel-rules.md, exact regexes.
 export const PAID_RE = /^(.*cp.*|ppc|retargeting|paid.*)$/;
@@ -52,7 +52,6 @@ export function labelGroup(label) {
 }
 
 const hostIn = (host, domains) => [...domains].some((d) => host === d || host.endsWith('.' + d));
-const normDomain = (d) => String(d ?? '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/[/?#].*$/, '');
 const TEMPLATE = [/^\{.*\}$/, /^\{\{.*\}\}$/, /^\[.*\]$/, /^<.*>$/];
 
 export function tagRow(row, answers, lists) {
@@ -67,7 +66,6 @@ export function tagRow(row, answers, lists) {
   const googleAds = group === 'Google Ads' || hasGclid || (sl === 'google' && PAID_RE.test(ml));
   const at = answers?.autoTagging;
   const own = (answers?.ownDomains ?? []).map(normDomain).filter(Boolean);
-  const anyUtmInQuery = [...p.values.keys()].some((k) => k.startsWith('utm_'));
   const tags = new Set();
 
   // C1
@@ -77,7 +75,7 @@ export function tagRow(row, answers, lists) {
     else if (group !== 'Unlabelled' || at === 'off') tags.add('C1');
   }
   if (source && !medium) tags.add('C1');
-  if (!anyUtmInQuery && /(^|[&?])utm_[a-z_]+=/i.test(p.fragment)) tags.add('C1');
+  if (utmOnlyInFragment(p)) tags.add('C1');
 
   // C2B
   if (source && medium && !(googleAds && at === 'on') && manualChannel(sl, ml, cl, lists.sourceCategories) === null) tags.add('C2B');
@@ -96,7 +94,7 @@ export function tagRow(row, answers, lists) {
   if (p.rawNames.some((n) => n.toLowerCase().startsWith('utm_') && n !== n.toLowerCase())) tags.add('CK');
   if ([...p.counts].some(([n, k]) => n.startsWith('utm_') && k > 1)) tags.add('CD');
 
-  return { ...row, group, googleAds, source, medium, campaign, channelReached: source && medium ? manualChannel(sl, ml, cl, lists.sourceCategories) : null, tags };
+  return { ...row, group, googleAds, source, medium, campaign, tags };
 }
 
 // C2A: cluster values across the paste by folded key; tag non-canonical rows.

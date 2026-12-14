@@ -1,5 +1,5 @@
 // docs/RULES.md sections 3-4: buckets, weighted summary, settings checks.
-import { parsePaste } from './parse.js';
+import { parsePaste, normDomain } from './parse.js';
 import { tagRow, applyClusters } from './rules.js';
 
 const ORDER = ['C1', 'C2A', 'C2B', 'C3', 'C7', 'CU', 'CK', 'CD', 'CA'];
@@ -13,7 +13,6 @@ export function bucketOf(tags) {
 }
 
 const zero = () => Object.fromEntries(BUCKETS.map((b) => [b, 0]));
-const normDomain = (d) => String(d ?? '').trim().toLowerCase().replace(/^[a-z][a-z0-9+.-]*:\/\//, '').replace(/[/?#].*$/, '');
 
 function settings(answers, rows) {
   const blank = !answers || (!(answers.ownDomains ?? []).length && !answers.autoTagging && !(answers.gateways ?? []).length && !(answers.exclusions ?? []).length);

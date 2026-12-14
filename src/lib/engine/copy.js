@@ -1,6 +1,6 @@
 // docs/RULES.md section 7: every word the page builds from engine output.
 // Pure: takes a screen() result (and the answers), returns strings.
-import { readParams } from './parse.js';
+import { readParams, dec, utmOnlyInFragment } from './parse.js';
 
 export const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 export const usd = (n) => '$' + num(n);
@@ -74,7 +74,7 @@ export function fixFor(r, row, answers) {
     case undefined: return '';
     case 'C1':
       if (row.source && !row.medium) return 'Add utm_medium.';
-      if (![...p.values.keys()].some((k) => k.startsWith('utm_')) && /(^|[&?])utm_[a-z_]+=/i.test(p.fragment)) return 'Move the parameters before the #.';
+      if (utmOnlyInFragment(p)) return 'Move the parameters before the #.';
       if (row.googleAds && answers?.autoTagging === 'off') return 'Auto-tagging is off: turn it on in Google Ads, or add utm_source and utm_medium.';
       return 'Add utm_source and utm_medium.';
     case 'C3':
@@ -107,7 +107,6 @@ export function correctedUrl(r, row) {
   const tail = hash < 0 ? '' : row.url.slice(hash);
   const q = head.indexOf('?');
   if (q < 0) return '';
-  const dec = (s) => { const t = s.replace(/\+/g, ' '); try { return decodeURIComponent(t); } catch { return t; } };
   const parts = head.slice(q + 1).split('&').map((part) => {
     const eq = part.indexOf('=');
     const rawName = eq < 0 ? part : part.slice(0, eq);
