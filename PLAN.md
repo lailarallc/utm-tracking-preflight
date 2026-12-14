@@ -49,15 +49,15 @@ The review fixed two findings: V2's total is now the sum of the whole-dollar buc
 - [x] (ruled and fixed 2026-12-12) Spend that does not parse becomes $0 with no warning. €500, £700, (100) and 1.234,50 all fail toNumber or misparse. Recommended: count the spend cells that did not parse and say so, the way rejected rows are reported.
 
 **Engineering, no ruling needed:**
-- [ ] rules.js: `channelReached` (line 99) is computed and never read. Remove it.
-- [ ] `normDomain` is duplicated in verdict.js and rules.js, and `dec` in copy.js and parse.js. The fragment-UTM test is copied in copy.js, so the fix text and the C1(c) tag can drift apart. Share one copy of each.
-- [ ] Tests:
+- [x] (done 2026-12-14) rules.js: `channelReached` (line 99) is computed and never read. Remove it.
+- [x] (done 2026-12-14: `dec`, `normDomain` and `utmOnlyInFragment` live in parse.js) `normDomain` is duplicated in verdict.js and rules.js, and `dec` in copy.js and parse.js. The fragment-UTM test is copied in copy.js, so the fix text and the C1(c) tag can drift apart. Share one copy of each.
+- [x] (done 2026-12-14: tests/review-followups.test.mjs) Tests:
   - Which channel `manualChannel` reaches, per rule.
   - A bare gclid row on an unlabelled line with auto-tagging off.
   - `autoTaggingGap` for on, not sure and blank.
   - `toCsv` with answers.
   - `correctedUrl` with encoded values.
-- [ ] Hardening: pin the reusable deploy workflow by SHA, or pass only the two Cloudflare secrets instead of `secrets: inherit`.
+- [x] (done 2026-12-14: both) Hardening: pin the reusable deploy workflow by SHA, or pass only the two Cloudflare secrets instead of `secrets: inherit`.
 
 ## Definition of done for this arc
 
