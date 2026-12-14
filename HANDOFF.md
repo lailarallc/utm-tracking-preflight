@@ -9,6 +9,18 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-14 13:39
+
+**What changed:** Code review follow-ups merged (PR #10) and the pinned deploy passed on its first run.
+
+**Why:** Closes the four engineering items from the 2026-12-12 review. The deploy job now runs one fixed reusable-workflow commit (28e799e, v1) and receives only the two Cloudflare secrets.
+
+**State:** Merge commit 84df151. Run 49362220150 succeeded on all four jobs. utmcheck.lailarallc.com serves the merged code and matches the pre-registered example verdict (9 of 20) at 1440 and 375 with no sideways scroll. 102 unit tests pass (1 skipped) and 8 browser tests pass. Worktree and branch removed.
+
+**Next:** Upgrade to SvelteKit 3 on its own branch (PLAN "Deferred").
+
+---
+
 ## 2026-12-12 17:30 (wrap)
 
 **Started from:** UTM Check was live at utmcheck.lailarallc.com and the repo was private. The website card had no placement yet, and /publish had failed its gate.
