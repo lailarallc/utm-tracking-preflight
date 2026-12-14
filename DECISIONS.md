@@ -148,6 +148,14 @@ Each entry:
 
 ---
 
+### 2026-12-14 — Deploy job pinned by SHA and passes only the two Cloudflare secrets (doctrine-derived; for Max's review)
+- **Why:** the code review's hardening item. The deploy job runs code from another repo while it holds deploy credentials. A tag like `@v1` can be moved; a commit SHA cannot. `secrets: inherit` hands over every org secret, but the reusable workflow declares only CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+- **Pin:** `pages-deploy.yml@28e799e` (the commit annotated tag v1 pointed at on 2026-12-14).
+- **Scope:** .github/workflows/deploy.yml. The rest of the fleet still uses `@v1` with `secrets: inherit`.
+- **Do not:** move back to `@v1` or `secrets: inherit` without a new entry. To take a reusable-workflow change, bump the SHA and its comment together.
+
+---
+
 ## Data & Schema
 
 [Decisions about data sources, schemas, transformations]
