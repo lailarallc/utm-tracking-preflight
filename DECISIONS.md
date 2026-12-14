@@ -156,6 +156,13 @@ Each entry:
 
 ---
 
+### 2026-12-14 — SvelteKit 3 deferred fleet-wide, not per repo (owner)
+- **Ruling:** this repo gets no SvelteKit 3 branch of its own. The upgrade, when it comes, is one fleet-wide move. Nothing further is open in utm-tracking-preflight.
+- **Scope:** global. Supersedes the "upgrade on its own branch" next step in HANDOFF (2026-12-12 and 2026-12-14).
+- **Do not:** open a per-repo SvelteKit 3 upgrade here.
+
+---
+
 ## Data & Schema
 
 [Decisions about data sources, schemas, transformations]

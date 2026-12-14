@@ -17,7 +17,7 @@ For things that didn't work, see FAILURES.md.
 
 **State:** Merge commit 84df151. Run 49362220150 succeeded on all four jobs. utmcheck.lailarallc.com serves the merged code and matches the pre-registered example verdict (9 of 20) at 1440 and 375 with no sideways scroll. 102 unit tests pass (1 skipped) and 8 browser tests pass. Worktree and branch removed.
 
-**Next:** Upgrade to SvelteKit 3 on its own branch (PLAN "Deferred").
+**Next:** Nothing further in this repo (owner, 2026-12-14). SvelteKit 3 is deferred fleet-wide, not per repo. Session closed.
 
 ---
 
