@@ -142,3 +142,7 @@ work.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-23: 2027 refresh (Claude chat session)
+Done: frame 1.6.0 colors and fonts, shared tab icon, three-lane footer, sample on arrival ("One campaign in this sample will report as four."), Counted tag, first-person and synthetic-data sentences, "How to Check These Figures", green main button, berry in place of orange, phone fold on the links table. 105 unit tests and 8 browser tests pass; no sideways scroll at 1440 or 375; phone page 9,412px to 5,169px.
+Left open: a new screenshot, video and share image (redone once, last, with every other tool).

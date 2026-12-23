@@ -100,3 +100,12 @@ test('P5 (amended 2026-12-12): spend cells that are not plain dollar amounts are
   assert.deepEqual(r.rejected.map((x) => x.line), [8]);
   assert.deepEqual(screen('url\nhttps://a.com/', {}, L).unreadSpend, []);
 });
+
+test('the sample holds one campaign written four ways: lines 2 to 5 give four source and campaign pairs (2027 refresh headline)', async () => {
+	const { screen } = await import('../src/lib/engine/verdict.js');
+	const { vendorLists, readRepo } = await import('./helpers.mjs');
+	const r = screen(readRepo('tests/fixtures/preflight-20.csv'), { ownDomains: ['shop.example.com'], autoTagging: 'on', gateways: ['paypal.com'], exclusions: ['stripe.com'] }, vendorLists());
+	const four = r.rows.filter((x) => x.line >= 2 && x.line <= 5);
+	assert.equal(new Set(four.map((x) => `${x.source}|${x.campaign}`)).size, 4);
+	assert.equal(new Set(four.map((x) => `${x.source.toLowerCase().replace('fb', 'facebook')}|${x.campaign.toLowerCase()}`)).size, 1);
+});

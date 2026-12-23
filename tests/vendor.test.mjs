@@ -69,9 +69,11 @@ test('re-derivation is byte-identical (runs only when QUELLWOOD_RAW points at th
   assert.equal(sha(path.join(repo, 'vendor/quellwood/landing_urls.csv')), before);
 });
 
-test('brand frame under static/lailara matches lailara-frame v1.5.1 (vendor/lailara-frame/MANIFEST.json)', () => {
+test('brand frame under static/lailara matches lailara-frame 1.6.0 (vendor/lailara-frame/MANIFEST.json)', () => {
   const man = JSON.parse(fs.readFileSync(path.join(repo, 'vendor/lailara-frame/MANIFEST.json'), 'utf8'));
-  assert.equal(man.source_tag, 'v1.5.1');
+  // The v1.6.0 tag was not pushed when this was vendored, so the frame is pinned by version and commit.
+  assert.equal(man.source_version, '1.6.0');
+  assert.equal(man.source_commit, '30d5e0390b39aeb30baf882d5d30afdd23342d91');
   const base = path.join(repo, 'static/lailara');
   const onDisk = ['lailara-frame.css', 'LICENSE', ...fs.readdirSync(path.join(base, 'fonts')).map((f) => 'fonts/' + f)].sort();
   assert.deepEqual(onDisk, Object.keys(man.sha256).sort());
