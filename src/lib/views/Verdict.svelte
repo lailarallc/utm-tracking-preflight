@@ -70,7 +70,7 @@
 	.of {
 		font-family: var(--ll-serif);
 		font-size: 22px;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--ll-london-5);
 	}
 	.sentence {
@@ -104,7 +104,7 @@
 		font-weight: 600;
 	}
 	.buckets li.check {
-		border-left-color: var(--ll-sg-55);
+		border-left-color: var(--ll-tokyo-40);
 	}
 	.buckets li.fragmented {
 		border-left-color: var(--ll-chicago-55);

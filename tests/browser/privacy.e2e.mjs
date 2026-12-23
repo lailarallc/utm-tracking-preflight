@@ -54,7 +54,7 @@ before(async () => {
 	});
 	await new Promise((r) => server.listen(0, '127.0.0.1', r));
 	port = server.address().port;
-	browser = await chromium.launch();
+	browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 	fs.mkdirSync(OUT, { recursive: true });
 });
 after(async () => {

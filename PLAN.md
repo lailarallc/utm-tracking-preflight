@@ -73,6 +73,8 @@ The review fixed two findings: V2's total is now the sum of the whole-dollar buc
 
 ---
 
+- 2026-12-23: 2027 refresh (frame 1.6.0, sample on arrival, check section, phone fold). Done and merged. See HANDOFF.
+
 ## Improvement history
 
 <!-- Entries are added by /improve — don't delete this section -->

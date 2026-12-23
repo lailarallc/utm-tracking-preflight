@@ -45,3 +45,8 @@ test('visitor-facing copy has no em or en dash (title included)', () => {
 	const copy = files.filter((f) => f.endsWith('.svelte') || f.endsWith('copy.js') || f.endsWith('.html'));
 	assert.deepEqual(copy.filter((f) => /[–—]/.test(strip(src[f]))), []);
 });
+test('the page opens on the screened sample, and the headline names the count the sample holds (2027 refresh)', () => {
+	const page = src['src/routes/+page.svelte'];
+	assert.match(page, /onMount\(\(\) => loadExample\(true\)\)/);
+	assert.match(page, /One campaign in this sample will report as four\./);
+});

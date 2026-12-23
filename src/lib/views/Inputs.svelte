@@ -202,12 +202,12 @@
 		cursor: pointer;
 	}
 	.primary {
-		background: var(--ll-chicago-20);
+		background: var(--ll-hk-25);
 		color: #ffffff;
 		border: 0;
 	}
 	.primary:hover {
-		background: var(--ll-chicago-10);
+		background: var(--ll-hk-15);
 	}
 	.secondary {
 		background: transparent;

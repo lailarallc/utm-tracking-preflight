@@ -1,5 +1,6 @@
 <script>
 	// View 2 (R11, R15): every screened row, clean ones included, with tags and one fix each.
+	import { onMount } from 'svelte';
 	import { fixFor, correctedUrl, TAG_LABEL, BUCKET_LABEL } from '$lib/engine/copy.js';
 	import { toCsv } from '$lib/engine/export.js';
 	import { copyText, downloadCsv } from '$lib/clip.js';
@@ -38,7 +39,13 @@
 		if (count < n) timer = setTimeout(step, 0);
 		return () => clearTimeout(timer);
 	});
-	const visible = $derived(sorted.slice(0, shown));
+	// Phones open on the first few rows; one button shows the rest. Computers show every row.
+	const FOLD = 4;
+	let folded = $state(false);
+	onMount(() => {
+		folded = window.matchMedia('(max-width: 640px)').matches;
+	});
+	const visible = $derived(sorted.slice(0, folded ? Math.min(FOLD, shown) : shown));
 
 	function sortBy(key) {
 		if (sortKey === key) sortDir = -sortDir;
@@ -117,8 +124,15 @@
 		</tbody>
 	</table>
 </div>
+{#if folded && sorted.length > FOLD}
+	<button type="button" class="secondary more" onclick={() => (folded = false)}>Show all {sorted.length.toLocaleString('en-US')} links</button>
+{/if}
 
 <style>
+	.more {
+		margin-top: var(--ll-space-base);
+		width: 100%;
+	}
 	.bar {
 		display: flex;
 		flex-wrap: wrap;
@@ -249,8 +263,8 @@
 		color: var(--ll-red-18);
 	}
 	.bucket.check {
-		background: var(--ll-sg-95);
-		color: var(--ll-sg-20);
+		background: var(--ll-tokyo-95);
+		color: var(--ll-tokyo-20);
 	}
 	.bucket.fragmented {
 		background: var(--ll-chicago-95);

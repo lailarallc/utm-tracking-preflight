@@ -1,7 +1,7 @@
 <script>
 	// One route: inputs, the verdict, then views 2-5 as tabs. The paste and answers live
 	// in component state only: never in the URL, storage, cookies or console output.
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { screen } from '$lib/engine/verdict.js';
 	import { lists, EXAMPLE_PASTE, EXAMPLE_ANSWERS } from '$lib/lists.js';
 	import Inputs from '$lib/views/Inputs.svelte';
@@ -20,6 +20,8 @@
 	let status = $state('');
 	let liveMsg = $state('');
 	let tab = $state('links');
+	// True while the result on screen is the built-in sample: the page opens on it.
+	let sample = $state(false);
 
 	const lines = (s) => String(s ?? '').split(/\r?\n/).map((l) => l.trim().toLowerCase()).filter(Boolean);
 	function engineAnswers(a) {
@@ -37,8 +39,10 @@
 		tick().then(() => (liveMsg = msg));
 	}
 
-	async function run() {
+	// quiet: screen without moving focus or the scroll position (used when the page opens on the sample).
+	async function run({ quiet = false, isSample = false } = {}) {
 		result = null;
+		sample = false;
 		const n = paste.split(/\r?\n/).filter((l) => l.trim()).length;
 		if (!n) {
 			status = '';
@@ -57,8 +61,10 @@
 			announce('Paste at least one link to screen.');
 			return;
 		}
-		announce(result.error ? result.error : `Screened ${result.rows.length} links.`);
+		sample = isSample && !result.error;
 		tab = 'links';
+		if (quiet) return;
+		announce(result.error ? result.error : `Screened ${result.rows.length} links.`);
 		// Take the reader (and screen-reader focus) to the result, which sits below the form.
 		await tick();
 		const h = document.getElementById('verdict-title');
@@ -66,15 +72,18 @@
 		h?.scrollIntoView({ block: 'start' });
 	}
 
-	function loadExample() {
+	function loadExample(quiet = false) {
 		paste = EXAMPLE_PASTE;
 		answers = { ...EXAMPLE_ANSWERS, gateways: [...EXAMPLE_ANSWERS.gateways] };
-		run();
+		run({ quiet, isSample: true });
 	}
+	// The page opens on the sample list, already screened.
+	onMount(() => loadExample(true));
 	function clearAll() {
 		paste = '';
 		answers = { ...BLANK, gateways: [] };
 		result = null;
+		sample = false;
 		status = '';
 		announce('Cleared.');
 	}
@@ -97,16 +106,32 @@
 
 <div class="lailara-container">
 	<header class="intro">
-		<p class="eyebrow">Campaign and web analytics</p>
-		<h1 class="title">UTM Check</h1>
-		<p class="lede">
-			Paste the campaign links you are about to launch. UTM Check reads the UTM tags the way GA4 will, tells you which links will land
-			in Unassigned or Direct, and names the one fix for each. Nothing you paste leaves this page.
-		</p>
+		{#if sample && result}
+			<p class="eyebrow">UTM Check · Sample Link List</p>
+			<h1 class="title answer">One campaign in this sample will report as four.</h1>
+			<p class="counted">
+				<span class="tag">Counted</span> from the first four links in the list below. They are one Meta campaign, with the source
+				spelled facebook, Facebook and fb, and the campaign spelled spring_sale and Spring_Sale. GA4 reads each spelling as its own
+				row.
+			</p>
+			<p class="lede">
+				I wrote these 20 links with the faults in them on purpose, then screened them against Google's published GA4 channel
+				rules. The verdict below counts every link. Paste your own list over the sample and it gets the same screen. Nothing you
+				paste leaves this page.
+			</p>
+			<p class="invented">The sample links use example.com and invented campaigns, and they are a synthetic dataset.</p>
+		{:else}
+			<p class="eyebrow">Campaign and web analytics</p>
+			<h1 class="title">UTM Check</h1>
+			<p class="lede">
+				Paste the campaign links you are about to launch. UTM Check reads the UTM tags the way GA4 will, tells you which links will
+				land in Unassigned or Direct, and names the one fix for each. Nothing you paste leaves this page.
+			</p>
+		{/if}
 	</header>
 
 	<section class="block" aria-label="Links and settings to screen">
-		<Inputs bind:paste bind:answers onscreen={run} onexample={loadExample} onclear={clearAll} />
+		<Inputs bind:paste bind:answers onscreen={() => run()} onexample={() => loadExample()} onclear={clearAll} />
 	</section>
 
 	<div class="sr-only" aria-live="polite">{liveMsg}</div>
@@ -182,6 +207,30 @@
 			{/if}
 		{/if}
 	{/if}
+
+	<section class="check" aria-labelledby="check-title">
+		<h2 id="check-title" class="ll-section-title">How to Check These Figures</h2>
+		<ol>
+			<li>
+				<strong>Count the four.</strong> Load the sample and open the Links view. The first four links are one Meta campaign.
+				Read their utm_source and utm_campaign values: facebook with spring_sale, Facebook with spring_sale, fb with spring_sale,
+				and facebook with Spring_Sale. That is four different pairs, so four report rows.
+			</li>
+			<li>
+				<strong>Read the rule.</strong> The channel rules are Google's published GA4 default channel rules. The copy this page
+				uses is in the repository with the date it was taken.
+			</li>
+			<li>
+				<strong>Break one yourself.</strong> Paste a link you know is tagged correctly, delete its utm_medium, and screen it. It
+				should come back Untraceable, with the fix "Add utm_medium."
+			</li>
+			<li>
+				<strong>Take the code.</strong> The rules, the lists and the tests are in the
+				<a href="https://github.com/lailarallc/utm-tracking-preflight" target="_blank" rel="noopener">public repository</a>. Every
+				figure on this page is counted from the links on the page, not estimated.
+			</li>
+		</ol>
+	</section>
 </div>
 
 <style>
@@ -200,11 +249,51 @@
 	.title {
 		font-family: var(--ll-serif);
 		font-size: 44px;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.1;
 		letter-spacing: -0.01em;
-		color: var(--ll-london-5);
+		color: var(--ll-chicago-10);
 		margin: 0 0 var(--ll-space-base);
+	}
+	.title.answer {
+		font-size: 34px;
+		line-height: 1.2;
+	}
+	.counted,
+	.invented {
+		font-size: 14px;
+		line-height: 1.6;
+		color: var(--ll-london-35);
+		margin: 0 0 var(--ll-space-md);
+	}
+	.tag {
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ll-hk-25);
+		border: 1px solid var(--ll-hk-25);
+		border-radius: var(--ll-radius);
+		padding: 0 6px;
+		margin-right: 6px;
+	}
+	.check {
+		max-width: var(--ll-content-measure);
+		border-top: 1px solid var(--ll-london-85);
+		padding-top: var(--ll-space-xl);
+		font-size: 17px;
+		line-height: 1.6;
+		color: var(--ll-london-20);
+	}
+	.check ol {
+		padding-left: 22px;
+	}
+	.check li {
+		margin-bottom: var(--ll-space-md);
+	}
+	.check a {
+		color: var(--ll-chicago-20);
+		text-underline-offset: 2px;
 	}
 	.lede {
 		font-size: 17px;
@@ -239,9 +328,9 @@
 		color: var(--ll-red-18);
 	}
 	.alert.warn {
-		background: var(--ll-sg-95);
-		border: 1px solid var(--ll-sg-85);
-		color: var(--ll-sg-20);
+		background: var(--ll-tokyo-95);
+		border: 1px solid var(--ll-tokyo-85);
+		color: var(--ll-tokyo-20);
 	}
 	.tabs {
 		display: flex;
@@ -261,12 +350,12 @@
 		cursor: pointer;
 	}
 	.tabs button:hover {
-		color: var(--ll-red-42);
+		color: var(--ll-hk-25);
 	}
 	.tabs button[aria-selected='true'] {
 		color: var(--ll-london-5);
 		font-weight: 600;
-		border-bottom-color: var(--ll-red-42);
+		border-bottom-color: var(--ll-hk-25);
 	}
 	.tabs button:focus-visible,
 	select:focus-visible {
@@ -298,6 +387,12 @@
 	@media (max-width: 640px) {
 		.title {
 			font-size: 30px;
+		}
+		.title.answer {
+			font-size: 26px;
+		}
+		.check {
+			font-size: 15px;
 		}
 		.lede {
 			font-size: 15px;

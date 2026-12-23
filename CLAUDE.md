@@ -23,7 +23,7 @@ setting fixes each?
   on Cloudflare Pages project `utmcheck`, deployed by the org reusable deploy
   workflow, the Payout Math (rebate-payout-validator) pattern. Live at
   utmcheck.lailarallc.com (2026-12-12).
-- Design system: lailara-frame, as-is
+- Design system: lailara-frame 1.6.0, as-is (2027 palette, Source Serif 4)
 - Database: none. Backend: none.
 
 ## Project files

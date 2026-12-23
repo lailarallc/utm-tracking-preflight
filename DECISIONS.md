@@ -195,3 +195,9 @@ When a decision is overturned:
 3. Note the link in both directions
 
 This preserves the history of why something is the way it is.
+
+## 2026-12-23: 2027 refresh
+- The page opens on the built-in sample, already screened. The headline is counted from the sample: lines 2 to 5 are one Meta campaign written four ways (a test guards the count). No cost-per-error figure: the tool is for a data lead.
+- Frame 1.6.0 is pinned by version and commit (30d5e03), because the v1.6.0 tag was not pushed when it was vendored.
+- On phones the links table opens on the first four rows with one button for the rest. Computers still render every row.
+- The browser tests take CHROME_PATH so they can run where the Playwright browser cannot be downloaded. CI is unchanged.
