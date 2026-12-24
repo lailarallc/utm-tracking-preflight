@@ -39,7 +39,10 @@ FAILURES.md as relevant.
 
 ## Voice and standards
 
-- Economist style: sober, declarative, concrete
+- Voice v3: read lailara-blog-engine\docs\voice-guide.md and its
+  specimens before writing any copy a visitor can see. A working
+  consultant showing a peer her work and inviting them to check it.
+  Clear, direct, warm. Never sarcastic, never stuffy.
 - No price, no sale, no kit on any page (Dec 2026 ruling)
 - No claim of hands-on GA4 setup experience; no real client or employer mirrored
 - No marketing voice or consultant filler ("leverage," "synergy,"
